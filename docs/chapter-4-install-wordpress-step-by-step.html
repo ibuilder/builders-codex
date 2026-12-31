@@ -2,30 +2,30 @@
 <p>WordPress gives you, on day one, the parts of a project website that are dull to build: sign-in, users, permissions, file uploads and a page editor. That’s why eManager was built on it, and why it’s still where I’d send a beginner.</p>
 <h3 id="why-wordpress-makes-an-easy-project-site">Why WordPress makes an easy project site<a class="h" href="#why-wordpress-makes-an-easy-project-site" aria-label="Link to this section">#</a></h3>
 <p>A project site has to do a few plain things. People sign in. Each one sees what they’re allowed to see. They post, they attach, they search, and somebody can find it all two years later. WordPress does that before you write a line of code.</p>
-<table class="keep"><thead><tr><th>What a project needs</th><th>What WordPress already has</th></tr></thead><tbody><tr><td>Sign-in and permissions</td><td>Users and roles: administrator, editor, author, contributor, subscriber</td></tr><tr><td>Drawings, photos, reports</td><td>A media library, with uploads from a phone</td></tr><tr><td>Meeting minutes and notices</td><td>Posts, dated and searchable</td></tr><tr><td>Directory, safety plan, site rules</td><td>Pages anyone in the office can edit</td></tr><tr><td>RFIs, submittals, daily logs</td><td>Custom record types. You’ll build one in Chapter 6</td></tr><tr><td>A new feature next week</td><td>Tens of thousands of free plugins</td></tr><tr><td>A way out</td><td>It’s open source, and you can export the content and take the database with you</td></tr></tbody></table></div>
+<div class="tb"><table><thead><tr><th>What a project needs</th><th>What WordPress already has</th></tr></thead><tbody><tr><td>Sign-in and permissions</td><td>Users and roles: administrator, editor, author, contributor, subscriber</td></tr><tr><td>Drawings, photos, reports</td><td>A media library, with uploads from a phone</td></tr><tr><td>Meeting minutes and notices</td><td>Posts, dated and searchable</td></tr><tr><td>Directory, safety plan, site rules</td><td>Pages anyone in the office can edit</td></tr><tr><td>RFIs, submittals, daily logs</td><td>Custom record types. You’ll build one in Chapter 6</td></tr><tr><td>A new feature next week</td><td>Tens of thousands of free plugins</td></tr><tr><td>A way out</td><td>It’s open source, and you can export the content and take the database with you</td></tr></tbody></table></div>
 <p>It was started in 2003 by Matt Mullenweg and Mike Little, and it’s free to use and change. In December 2026 it ran <a href="https://colorlib.com/wp/wordpress-statistics/">about 38 percent of all websites</a>, down from a peak near 44 percent in early 2025. Even with that slide, almost any host can run it, and there’s no shortage of people who can fix it.</p>
 <p><b>The real reason I like it for a beginner:</b> you start with something that works and add one piece at a time. That’s how you should learn to code, and it’s how you should run a job.</p>
 <p><b>Where it stops being easy.</b> You have to keep it updated, because a site that popular gets attacked. Out of the box its permissions are made for publishing, so contract privacy takes extra work. Uploaded files can be opened by anyone who has the link unless you lock them down. And it’s the wrong tool for big building models. When you hit those walls, you’re ready for Chapter 18.</p>
 <h3 id="pick-a-route">Pick a route<a class="h" href="#pick-a-route" aria-label="Link to this section">#</a></h3>
 <p>There are three ways to install it. Start on your own computer, then move to a host when other people need it.</p>
-<table class="keep"><thead><tr><th>Route</th><th>Best for</th><th>Cost</th><th>Time</th></tr></thead><tbody><tr><td>A. On your computer, with Docker</td><td>Learning and building</td><td>Free</td><td>15 minutes</td></tr><tr><td>B. On a web host, one click</td><td>A real project team</td><td>A monthly hosting fee</td><td>30 minutes</td></tr><tr><td>C. On your own server, with WP-CLI</td><td>People who want control</td><td>A server</td><td>1 hour</td></tr></tbody></table></div>
+<div class="tb"><table><thead><tr><th>Route</th><th>Best for</th><th>Cost</th><th>Time</th></tr></thead><tbody><tr><td>A. On your computer, with Docker</td><td>Learning and building</td><td>Free</td><td>15 minutes</td></tr><tr><td>B. On a web host, one click</td><td>A real project team</td><td>A monthly hosting fee</td><td>30 minutes</td></tr><tr><td>C. On your own server, with WP-CLI</td><td>People who want control</td><td>A server</td><td>1 hour</td></tr></tbody></table></div>
 <h3 id="what-wordpress-needs">What WordPress needs<a class="h" href="#what-wordpress-needs" aria-label="Link to this section">#</a></h3>
 <p>As of December 2026 the current version is 7.2. The project <a href="https://wordpress.org/about/requirements/">recommends</a> PHP 8.3 or newer, and either MariaDB 10.11 or MySQL 8.4 or newer. PHP is the language WordPress is written in. MariaDB and MySQL are the filing cabinets where it keeps its records.</p>
 <h3 id="route-a-on-your-own-computer">Route A: on your own computer<a class="h" href="#route-a-on-your-own-computer" aria-label="Link to this section">#</a></h3>
-<p class="lead">Start Docker Desktop. Then make a folder and open it:</p>
+<p>Start Docker Desktop. Then make a folder and open it:</p>
 <div class="code "><pre tabindex="0">mkdir<span class="w"> </span>wordpress-lab
 <span class="nb">cd</span><span class="w"> </span>wordpress-lab
 mkdir<span class="w"> </span>plugins
 </pre></div>
-<p class="lead">In that folder, make a file called <code>compose.yaml</code>:</p>
-<div class="code "><pre tabindex="0"><span class="g"><span class="nt">services</span><span class="p">:</span>
+<p>In that folder, make a file called <code>compose.yaml</code>:</p>
+<div class="code "><pre tabindex="0"><span class="nt">services</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">db</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mariadb:11.4</span>
 <span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
 <span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">MARIADB_DATABASE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wordpress</span>
 <span class="w">      </span><span class="nt">MARIADB_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wordpress</span>
-<span class="w">      </span><span class="nt">MARIADB_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">change-me</span></span>
+<span class="w">      </span><span class="nt">MARIADB_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">change-me</span>
 <span class="w">      </span><span class="nt">MARIADB_RANDOM_ROOT_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span>
 <span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">db:/var/lib/mysql</span>
@@ -42,25 +42,26 @@ mkdir<span class="w"> </span>plugins
 <span class="w">      </span><span class="nt">WORDPRESS_DB_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wordpress</span>
 <span class="w">      </span><span class="nt">WORDPRESS_DB_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">change-me</span>
 <span class="w">      </span><span class="nt">WORDPRESS_DB_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wordpress</span>
-<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span></span><span class="g"><span class="l"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wp:/var/www/html</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wp:/var/www/html</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./plugins:/var/www/html/wp-content/plugins/dev</span>
  
 <span class="nt">volumes</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">db</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">wp</span><span class="p">:</span></span>
+<span class="w">  </span><span class="nt">wp</span><span class="p">:</span>
 </pre></div>
 <p>Read it like a spec. There are two subs, a database and WordPress. WordPress waits for the database. The two passwords have to match. Anything you put in your <code>plugins</code> folder shows up inside WordPress.</p>
-<p class="lead">Then:</p>
+<p>Then:</p>
 <div class="code "><pre tabindex="0">docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
 </pre></div>
 <p>The first run downloads everything. When it finishes, open <code>http://localhost:8080</code> in your browser. <code>localhost</code> means “this computer.” Nobody else can see it.</p>
-<p class="lead">To stop for the day, and to start again:</p>
+<p>To stop for the day, and to start again:</p>
 <div class="code "><pre tabindex="0">docker<span class="w"> </span>compose<span class="w"> </span>stop
 docker<span class="w"> </span>compose<span class="w"> </span>start
 </pre></div>
 <p>To tear it out and lose everything in it, <code>docker compose down -v</code>. The <code>-v</code> is the demolition permit. Don’t type it out of habit.</p>
 <h3 id="the-five-minute-setup">The five-minute setup<a class="h" href="#the-five-minute-setup" aria-label="Link to this section">#</a></h3>
-<p class="lead">Whichever route you take, WordPress asks the same questions the first time:</p>
+<p>Whichever route you take, WordPress asks the same questions the first time:</p>
 <ol>
 <li><b>Language.</b> Pick one.</li>
 <li><b>Site title.</b> Use the project name.</li>
@@ -72,9 +73,9 @@ docker<span class="w"> </span>compose<span class="w"> </span>start
 <p>Sign in at <code>/wp-admin</code>. That screen is your trailer.</p>
 <figure><div class="pic"><img loading="lazy" src="img/i033.png" alt="The WordPress dashboard on a new site, with the menu down the left side"/></div><p class="cap">The trailer. Everything you need is down the left side.</p></figure>
 <h3 id="change-four-settings-first">Change four settings first<a class="h" href="#change-four-settings-first" aria-label="Link to this section">#</a></h3>
-<table class="keep"><thead><tr><th>Where</th><th>Set it to</th><th>Why</th></tr></thead><tbody><tr><td>Settings, Permalinks</td><td><b>Post name</b></td><td>Many plugins need it, eManager included</td></tr><tr><td>Settings, General</td><td>Your time zone</td><td>Due dates depend on it</td></tr><tr><td>Settings, General</td><td>Membership box <b>unticked</b></td><td>Strangers shouldn’t sign themselves up</td></tr><tr><td>Settings, Reading</td><td>Search engines discouraged</td><td>The same reason as above</td></tr></tbody></table></div>
+<div class="tb"><table><thead><tr><th>Where</th><th>Set it to</th><th>Why</th></tr></thead><tbody><tr><td>Settings, Permalinks</td><td><b>Post name</b></td><td>Many plugins need it, eManager included</td></tr><tr><td>Settings, General</td><td>Your time zone</td><td>Due dates depend on it</td></tr><tr><td>Settings, General</td><td>Membership box <b>unticked</b></td><td>Strangers shouldn’t sign themselves up</td></tr><tr><td>Settings, Reading</td><td>Search engines discouraged</td><td>The same reason as above</td></tr></tbody></table></div>
 <h3 id="route-b-on-a-web-host">Route B: on a web host<a class="h" href="#route-b-on-a-web-host" aria-label="Link to this section">#</a></h3>
-<p class="lead">Most hosts have a one-click WordPress installer. The clicks differ, but the order doesn’t:</p>
+<p>Most hosts have a one-click WordPress installer. The clicks differ, but the order doesn’t:</p>
 <ol>
 <li>Buy hosting, and a domain name such as <code>towerb-project.com</code>.</li>
 <li>In the host’s control panel, find <b>Install WordPress</b> or <b>One-click installs</b>, and pick your domain.</li>
@@ -85,7 +86,7 @@ docker<span class="w"> </span>compose<span class="w"> </span>start
 </ol>
 <blockquote><p><b>Ask your AI:</b> I’m setting up WordPress on [host name] for a construction project with 30 users. Give me a checklist for the first day covering backups, HTTPS, updates and user accounts. Tell me which items depend on my host.</p></blockquote>
 <h3 id="route-c-with-wp-cli">Route C: with WP-CLI<a class="h" href="#route-c-with-wp-cli" aria-label="Link to this section">#</a></h3>
-<p class="lead">WP-CLI runs WordPress from the terminal. On a server that already has PHP and a database:</p>
+<p>WP-CLI runs WordPress from the terminal. On a server that already has PHP and a database:</p>
 <div class="code "><pre tabindex="0">wp<span class="w"> </span>core<span class="w"> </span>download
 wp<span class="w"> </span>config<span class="w"> </span>create<span class="w"> </span>--dbname<span class="o">=</span>towerb<span class="w"> </span>--dbuser<span class="o">=</span>towerb<span class="w"> </span>--prompt<span class="o">=</span>dbpass
 wp<span class="w"> </span>core<span class="w"> </span>install<span class="w"> </span>--url<span class="o">=</span>https://towerb-project.com<span class="w"> </span>--title<span class="o">=</span><span class="s2">"Tower B"</span><span class="w"> </span><span class="se">\</span>
@@ -93,7 +94,7 @@ wp<span class="w"> </span>core<span class="w"> </span>install<span class="w"> </
 wp<span class="w"> </span>rewrite<span class="w"> </span>structure<span class="w"> </span><span class="s1">'/%postname%/'</span>
 </pre></div>
 <p>The <code>--prompt</code> parts make it ask for the passwords, so they never sit in your command history.</p>
-<p class="lead">If you took Route A, you can borrow the same tool without installing it:</p>
+<p>If you took Route A, you can borrow the same tool without installing it:</p>
 <div class="code "><pre tabindex="0">docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>wordpress<span class="w"> </span>php<span class="w"> </span>-v
 docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>--volumes-from<span class="w"> </span><span class="k">$(</span>docker<span class="w"> </span>compose<span class="w"> </span>ps<span class="w"> </span>-q<span class="w"> </span>wordpress<span class="k">)</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--network<span class="w"> </span>container:<span class="k">$(</span>docker<span class="w"> </span>compose<span class="w"> </span>ps<span class="w"> </span>-q<span class="w"> </span>wordpress<span class="k">)</span><span class="w"> </span><span class="se">\</span>
@@ -102,7 +103,7 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
 <span class="w">  </span>wordpress:cli<span class="w"> </span>wp<span class="w"> </span>plugin<span class="w"> </span>list
 </pre></div>
 <h3 id="who-gets-which-keys">Who gets which keys<a class="h" href="#who-gets-which-keys" aria-label="Link to this section">#</a></h3>
-<table class="keep"><thead><tr><th>WordPress role</th><th>Give it to</th></tr></thead><tbody><tr><td>Administrator</td><td>You and one backup. Nobody else</td></tr><tr><td>Editor</td><td>Project managers</td></tr><tr><td>Author or Contributor</td><td>People who file reports</td></tr><tr><td>Subscriber</td><td>People who only read</td></tr></tbody></table></div>
+<div class="tb"><table><thead><tr><th>WordPress role</th><th>Give it to</th></tr></thead><tbody><tr><td>Administrator</td><td>You and one backup. Nobody else</td></tr><tr><td>Editor</td><td>Project managers</td></tr><tr><td>Author or Contributor</td><td>People who file reports</td></tr><tr><td>Subscriber</td><td>People who only read</td></tr></tbody></table></div>
 <h3 id="when-it-doesnt-work">When it doesn’t work<a class="h" href="#when-it-doesnt-work" aria-label="Link to this section">#</a></h3>
-<table class="keep"><thead><tr><th>You see</th><th>Check</th></tr></thead><tbody><tr><td>“Error establishing a database connection”</td><td>The passwords don’t match, or the database is still starting. Wait a minute</td></tr><tr><td>Port 8080 already in use</td><td>Change <code>8080:80</code> to <code>8090:80</code> and open <code>localhost:8090</code></td></tr><tr><td>Pages say “Not found”</td><td>Settings, Permalinks, and press Save</td></tr><tr><td>A white screen after adding a plugin</td><td>Rename that plugin’s folder. WordPress will turn it off</td></tr></tbody></table></div>
+<div class="tb"><table><thead><tr><th>You see</th><th>Check</th></tr></thead><tbody><tr><td>“Error establishing a database connection”</td><td>The passwords don’t match, or the database is still starting. Wait a minute</td></tr><tr><td>Port 8080 already in use</td><td>Change <code>8080:80</code> to <code>8090:80</code> and open <code>localhost:8090</code></td></tr><tr><td>Pages say “Not found”</td><td>Settings, Permalinks, and press Save</td></tr><tr><td>A white screen after adding a plugin</td><td>Rename that plugin’s folder. WordPress will turn it off</td></tr></tbody></table></div>
 <nav class="pn" aria-label="Pages"><a href="part-ii-wordpress-on-the-job.html"><small>Back</small>Part II: WordPress on the job</a><a class="n" href="chapter-5-emanager-running-a-complex-project-on.html"><small>Next</small>Chapter 5: eManager, running a complex project on WordPress</a></nav></main></div><script src="site.js"></script></body></html>

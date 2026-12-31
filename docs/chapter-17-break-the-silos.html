@@ -12,34 +12,34 @@
 </ul>
 <h3 id="three-departments-one-answer">Three departments, one answer<a class="h" href="#three-departments-one-answer" aria-label="Link to this section">#</a></h3>
 <p>Here are three small exports. Each department would tell you it has a minor issue.</p>
-<p class="lead"><code>budget.csv</code> from cost control:</p>
+<p><code>budget.csv</code> from cost control:</p>
 <div class="code out"><pre tabindex="0">code,budget,committed,forecast
 03-3000,4200000,4100000,4150000
 08-4400,6800000,6750000,7400000
 26-0000,5100000,5000000,5050000
 </pre></div>
-<p class="lead"><code>rfis.csv</code> from the project engineer:</p>
+<p><code>rfis.csv</code> from the project engineer:</p>
 <div class="code out"><pre tabindex="0">number,code,days_open
 RFI-101,08-4400,31
 RFI-107,08-4400,24
 RFI-112,08-4400,19
 RFI-115,26-0000,6
 </pre></div>
-<p class="lead"><code>schedule.csv</code> from the scheduler:</p>
+<p><code>schedule.csv</code> from the scheduler:</p>
 <div class="code out"><pre tabindex="0">activity,code,float_days
 Pour level 9,03-3000,4
 Hang curtain wall 5-8,08-4400,-6
 Electrical rough-in 5,26-0000,12
 </pre></div>
-<p class="lead">Now put them in one room:</p>
-<div class="code "><pre tabindex="0"><span class="g"><span class="c1"># join.py - three departments, one answer</span>
+<p>Now put them in one room:</p>
+<div class="code "><pre tabindex="0"><span class="c1"># join.py - three departments, one answer</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
  
 <span class="n">db</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">":memory:"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"budget"</span><span class="p">,</span> <span class="s2">"rfis"</span><span class="p">,</span> <span class="s2">"schedule"</span><span class="p">):</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-        <span class="n">rows</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">reader</span><span class="p">(</span><span class="n">f</span><span class="p">))</span></span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">reader</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
     <span class="n">columns</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
     <span class="n">blanks</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"?"</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
     <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CREATE TABLE </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">columns</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
@@ -52,12 +52,13 @@ Electrical rough-in 5,26-0000,12
 <span class="s2">             WHERE r.code = b.code AND r.days_open + 0 &gt; 14) AS late_rfis,</span>
 <span class="s2">           MIN(s.float_days + 0)              AS worst_float</span>
 <span class="s2">      FROM budget b LEFT JOIN schedule s ON s.code = b.code</span>
-<span class="s2">     GROUP BY b.code</span></span><span class="g"><span class="l"><span class="s2">     ORDER BY over_budget DESC</span>
+<span class="s2">     GROUP BY b.code</span>
+<span class="s2">     ORDER BY over_budget DESC</span>
 <span class="s2">"""</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"code      over budget   late RFIs   worst float"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">code</span><span class="p">,</span> <span class="n">over</span><span class="p">,</span> <span class="n">late</span><span class="p">,</span> <span class="n">worst</span> <span class="ow">in</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">question</span><span class="p">):</span>
     <span class="n">warning</span> <span class="o">=</span> <span class="s2">"  &lt;-- same problem, three departments"</span> <span class="k">if</span> <span class="n">over</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">late</span> <span class="ow">and</span> <span class="n">worst</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">""</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">code</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">over</span><span class="si">:</span><span class="s2">&gt;12,</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">late</span><span class="si">:</span><span class="s2">&gt;11</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">worst</span><span class="si">:</span><span class="s2">&gt;13</span><span class="si">}{</span><span class="n">warning</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">code</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">over</span><span class="si">:</span><span class="s2">&gt;12,</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">late</span><span class="si">:</span><span class="s2">&gt;11</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">worst</span><span class="si">:</span><span class="s2">&gt;13</span><span class="si">}{</span><span class="n">warning</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 <div class="code out"><pre tabindex="0">code      over budget   late RFIs   worst float
 08-4400       600,000           3            -6  &lt;-- same problem, three departments
@@ -88,4 +89,4 @@ Electrical rough-in 5,26-0000,12
 <li><b>Say where a number came from.</b> Shared bad data is worse than private bad data.</li>
 </ul>
 <blockquote><p><b>Ask your AI:</b> Here are exports from three of our systems. List every column. Tell me which columns could be the same thing under different names, show five example values for each, and rate how sure you are. Don’t merge anything until I confirm the matches.</p></blockquote>
-<div class="ws"><nav class="pn" aria-label="Pages"><a href="what-it-burns-and-what-it-took-to.html"><small>Back</small>What it burns, and what it took to build</a><a class="n" href="from-blueprint-to-one-shared-model.html"><small>Next</small>From blueprint to one shared model</a></nav></main></div><script src="site.js"></script></body></html>
+<nav class="pn" aria-label="Pages"><a href="what-it-burns-and-what-it-took-to.html"><small>Back</small>What it burns, and what it took to build</a><a class="n" href="from-blueprint-to-one-shared-model.html"><small>Next</small>From blueprint to one shared model</a></nav></main></div><script src="site.js"></script></body></html>

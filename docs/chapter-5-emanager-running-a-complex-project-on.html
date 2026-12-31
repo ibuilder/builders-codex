@@ -7,15 +7,15 @@
 <p>So eManager doesn’t have 102 programs. It has one engine and 102 descriptions. An RFI is a small text file that lists its blanks and its steps. A daily report is another. Learn one and you’ve learned them all.</p>
 <h3 id="install-it">Install it<a class="h" href="#install-it" aria-label="Link to this section">#</a></h3>
 <p>You need a WordPress site from Chapter 4 with permalinks set to <b>Post name</b>.</p>
-<p class="lead"><b>Step 1. Get the plugin.</b> In your <code>wordpress-lab</code> folder:</p>
+<p><b>Step 1. Get the plugin.</b> In your <code>wordpress-lab</code> folder:</p>
 <div class="code "><pre tabindex="0">git<span class="w"> </span>clone<span class="w"> </span>https://github.com/eManagerNYC/WPEmanager.git
 </pre></div>
 <p>Only the <code>emanager</code> folder inside it is the plugin. The rest is test equipment.</p>
-<p class="lead"><b>Step 2. Make a zip of that folder.</b> On Windows:</p>
+<p><b>Step 2. Make a zip of that folder.</b> On Windows:</p>
 <div class="code "><pre tabindex="0"><span class="nb">cd </span><span class="n">WPEmanager</span>
 <span class="nb">Compress-Archive</span> <span class="n">-Path</span> <span class="n">emanager</span> <span class="n">-DestinationPath</span> <span class="n">emanager</span><span class="p">.</span><span class="n">zip</span>
 </pre></div>
-<p class="lead">On a Mac:</p>
+<p>On a Mac:</p>
 <div class="code "><pre tabindex="0"><span class="nb">cd</span><span class="w"> </span>WPEmanager
 zip<span class="w"> </span>-r<span class="w"> </span>emanager.zip<span class="w"> </span>emanager
 </pre></div>
@@ -30,21 +30,21 @@ zip<span class="w"> </span>-r<span class="w"> </span>emanager.zip<span class="w"
 <li><b>eManager, Users:</b> give each person two things, a permission level and a party.</li>
 </ol>
 <p>Those two are different on purpose. The permission level says what someone can do to a record. The party says which moves are theirs.</p>
-<table class="keep"><thead><tr><th>Party</th><th>Example of a move only they can make</th></tr></thead><tbody><tr><td>General contractor</td><td>Submit an RFI, or accept the answer and close it</td></tr><tr><td>Consultant</td><td>Answer the RFI</td></tr><tr><td>Owner</td><td>Approve a change order</td></tr><tr><td>Subcontractor</td><td>Submit a price</td></tr><tr><td>Owner’s rep</td><td>Review on the owner’s behalf</td></tr></tbody></table></div>
+<div class="tb"><table><thead><tr><th>Party</th><th>Example of a move only they can make</th></tr></thead><tbody><tr><td>General contractor</td><td>Submit an RFI, or accept the answer and close it</td></tr><tr><td>Consultant</td><td>Answer the RFI</td></tr><tr><td>Owner</td><td>Approve a change order</td></tr><tr><td>Subcontractor</td><td>Submit a price</td></tr><tr><td>Owner’s rep</td><td>Review on the owner’s behalf</td></tr></tbody></table></div>
 <figure><div class="pic"><img loading="lazy" src="img/i035.png" alt="The eManager dashboard with four draft RFIs waiting under In my court"/></div><p class="cap">eManager 3.20 with a made-up job in it. “In my court” is the list to clear every morning.</p></figure>
 <h3 id="follow-one-rfi">Follow one RFI<a class="h" href="#follow-one-rfi" aria-label="Link to this section">#</a></h3>
-<p class="lead">An RFI moves through these steps:</p>
+<p>An RFI moves through these steps:</p>
 <div class="code out"><pre tabindex="0">Draft -&gt; Open -&gt; Answered -&gt; Closed
 </pre></div>
 <p>The contractor submits it. Only a consultant can mark it answered, and only if the answer box has words in it. The contractor closes it, or sends it back. If the answer costs money, one button raises a change event with the question already copied in.</p>
 <p>That last button is the one that pays for the software. Most lost change order money is lost between the answer and the ticket.</p>
 <h3 id="follow-one-change">Follow one change<a class="h" href="#follow-one-change" aria-label="Link to this section">#</a></h3>
-<table class="keep"><thead><tr><th>Step</th><th>Who acts</th><th>What it records</th></tr></thead><tbody><tr><td>Potential change</td><td>Contractor</td><td>Something moved</td></tr><tr><td>Notice of change</td><td>Contractor</td><td>The date the owner was told</td></tr><tr><td>Directive</td><td>Owner</td><td>Go ahead, or price it first</td></tr><tr><td>Proposal</td><td>Subcontractor</td><td>The price</td></tr><tr><td>Change order request</td><td>Contractor</td><td>The full number, with backup</td></tr><tr><td>eTicket</td><td>Subcontractor and contractor</td><td>Labor and material used, signed the same day</td></tr></tbody></table></div>
+<div class="tb"><table><thead><tr><th>Step</th><th>Who acts</th><th>What it records</th></tr></thead><tbody><tr><td>Potential change</td><td>Contractor</td><td>Something moved</td></tr><tr><td>Notice of change</td><td>Contractor</td><td>The date the owner was told</td></tr><tr><td>Directive</td><td>Owner</td><td>Go ahead, or price it first</td></tr><tr><td>Proposal</td><td>Subcontractor</td><td>The price</td></tr><tr><td>Change order request</td><td>Contractor</td><td>The full number, with backup</td></tr><tr><td>eTicket</td><td>Subcontractor and contractor</td><td>Labor and material used, signed the same day</td></tr></tbody></table></div>
 <p>Every move is logged with a name and a time. Eighteen months later, when someone says they were never told, you can answer in one click.</p>
 <h3 id="run-the-week-with-it">Run the week with it<a class="h" href="#run-the-week-with-it" aria-label="Link to this section">#</a></h3>
-<table class="keep"><thead><tr><th>When</th><th>Open</th><th>Do</th></tr></thead><tbody><tr><td>Every morning</td><td>In my court</td><td>Clear anything waiting on you</td></tr><tr><td>End of shift</td><td>Daily report</td><td>Crew, work, weather, delays, photos, signature</td></tr><tr><td>Tuesday</td><td>RFIs, sorted by date required</td><td>Call whoever is late</td></tr><tr><td>Thursday</td><td>Change events with no price</td><td>Chase the sub</td></tr><tr><td>Month end</td><td>Pay application</td><td>Bill from the same cost codes you budgeted</td></tr></tbody></table></div>
+<div class="tb"><table><thead><tr><th>When</th><th>Open</th><th>Do</th></tr></thead><tbody><tr><td>Every morning</td><td>In my court</td><td>Clear anything waiting on you</td></tr><tr><td>End of shift</td><td>Daily report</td><td>Crew, work, weather, delays, photos, signature</td></tr><tr><td>Tuesday</td><td>RFIs, sorted by date required</td><td>Call whoever is late</td></tr><tr><td>Thursday</td><td>Change events with no price</td><td>Chase the sub</td></tr><tr><td>Month end</td><td>Pay application</td><td>Bill from the same cost codes you budgeted</td></tr></tbody></table></div>
 <h3 id="add-your-own-form-without-writing-code">Add your own form without writing code<a class="h" href="#add-your-own-form-without-writing-code" aria-label="Link to this section">#</a></h3>
-<p class="lead">Say your job needs a log of crane picks, and there isn’t one. Make a folder called <code>crane-picks</code> and put this in it as <code>module.json</code>:</p>
+<p>Say your job needs a log of crane picks, and there isn’t one. Make a folder called <code>crane-picks</code> and put this in it as <code>module.json</code>:</p>
 <div class="code "><pre tabindex="0"><span class="p">{</span>
 <span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"crane-picks"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Crane Picks"</span><span class="p">,</span>

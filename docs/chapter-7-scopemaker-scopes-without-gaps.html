@@ -5,25 +5,25 @@
 <p>Most scopes are written by opening the last one and changing the names. ScopeMaker treats a scope as a list of parts instead of a document. It ships with 236 clauses and 139 spec sections, sorted by CSI division, and it knows which divisions lean on each other.</p>
 <p>Pick Division 21, fire suppression, and it offers the Division 07 firestopping and the Division 08 access doors that the trade really carries. You decide. But you can’t say nobody mentioned it.</p>
 <h3 id="run-it">Run it<a class="h" href="#run-it" aria-label="Link to this section">#</a></h3>
-<p class="lead">With Docker running:</p>
+<p>With Docker running:</p>
 <div class="code "><pre tabindex="0">git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ibuilder/scopemaker.git
 <span class="nb">cd</span><span class="w"> </span>scopemaker
 cp<span class="w"> </span>.env.example<span class="w"> </span>.env
 python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import secrets; print('SECRET_KEY=' + secrets.token_urlsafe(64))"</span>
 </pre></div>
-<p class="lead">The last line prints a secret. Paste it into the <code>.env</code> file. The README has a second command that makes the <code>ENCRYPTION_KEY</code>; paste that in too. Then:</p>
+<p>The last line prints a secret. Paste it into the <code>.env</code> file. The README has a second command that makes the <code>ENCRYPTION_KEY</code>; paste that in too. Then:</p>
 <div class="code "><pre tabindex="0">docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--build
 </pre></div>
-<p class="lead">Open <code>http://localhost:8000</code>. In a second terminal, make yourself an account and a sample job:</p>
+<p>Open <code>http://localhost:8000</code>. In a second terminal, make yourself an account and a sample job:</p>
 <div class="code "><pre tabindex="0">docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>web<span class="w"> </span>flask<span class="w"> </span>create-user<span class="w"> </span>you@example.com<span class="w"> </span>--name<span class="w"> </span><span class="s2">"Your Name"</span><span class="w"> </span>--org<span class="w"> </span>acme<span class="w"> </span>--role<span class="w"> </span>admin
 docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>web<span class="w"> </span>flask<span class="w"> </span>demo-data<span class="w"> </span>--org<span class="w"> </span>acme
 </pre></div>
 <p>If it says there’s no service called <code>web</code>, run <code>docker compose ps</code> and use the name it shows.</p>
 <h3 id="what-a-good-exhibit-contains">What a good exhibit contains<a class="h" href="#what-a-good-exhibit-contains" aria-label="Link to this section">#</a></h3>
-<table class="keep"><thead><tr><th>Section</th><th>What goes in it</th></tr></thead><tbody><tr><td>Intent</td><td>What this contract is for, with the project facts</td></tr><tr><td>Summary of work</td><td>Furnish and install, plus every spec section that applies</td></tr><tr><td>Inclusions</td><td>The items this trade carries</td></tr><tr><td>Exclusions</td><td>What it doesn’t, and who does</td></tr><tr><td>Clarifications</td><td>What the price is based on</td></tr><tr><td>Allowances, alternates, unit prices</td><td>The numbers you’ll argue about later</td></tr><tr><td>Schedule, safety, closeout</td><td>When, how, and what’s owed at the end</td></tr><tr><td>Recap</td><td>Base bid plus adjustments equals the contract</td></tr></tbody></table></div>
+<div class="tb"><table><thead><tr><th>Section</th><th>What goes in it</th></tr></thead><tbody><tr><td>Intent</td><td>What this contract is for, with the project facts</td></tr><tr><td>Summary of work</td><td>Furnish and install, plus every spec section that applies</td></tr><tr><td>Inclusions</td><td>The items this trade carries</td></tr><tr><td>Exclusions</td><td>What it doesn’t, and who does</td></tr><tr><td>Clarifications</td><td>What the price is based on</td></tr><tr><td>Allowances, alternates, unit prices</td><td>The numbers you’ll argue about later</td></tr><tr><td>Schedule, safety, closeout</td><td>When, how, and what’s owed at the end</td></tr><tr><td>Recap</td><td>Base bid plus adjustments equals the contract</td></tr></tbody></table></div>
 <p>The numbering is the same in the PDF, the Word file and the data. Clause 3.2.4 is the same sentence everywhere, so a redline and a phone call are about the same thing.</p>
 <h3 id="find-the-gap">Find the gap<a class="h" href="#find-the-gap" aria-label="Link to this section">#</a></h3>
-<p class="lead">The coverage page puts every spec section on one axis and every trade on the other. Three results matter:</p>
+<p>The coverage page puts every spec section on one axis and every trade on the other. Three results matter:</p>
 <ul>
 <li><b>Claimed by nobody:</b> a gap. You own it until you buy it.</li>
 <li><b>Claimed by two trades:</b> you’re paying twice.</li>
@@ -31,7 +31,7 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 </ul>
 <p>It also checks exclusions. If the sprinkler sub excludes fire alarm, that’s only safe when somebody has bought Division 28. As you’ll see in Chapter 22, that one line can hold up your certificate of occupancy.</p>
 <h3 id="the-same-check-in-ten-lines">The same check in ten lines<a class="h" href="#the-same-check-in-ten-lines" aria-label="Link to this section">#</a></h3>
-<p class="lead">You can build a small version tonight. Save this as <code>gaps.py</code>:</p>
+<p>You can build a small version tonight. Save this as <code>gaps.py</code>:</p>
 <div class="code "><pre tabindex="0"><span class="c1"># gaps.py - what does the job need that nobody bought, and what did two people buy?</span>
 <span class="n">needed</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"firestopping"</span><span class="p">,</span> <span class="s2">"access doors"</span><span class="p">,</span> <span class="s2">"fire alarm"</span><span class="p">,</span> <span class="s2">"pipe painting"</span><span class="p">,</span> <span class="s2">"roof patching"</span><span class="p">}</span>
  
@@ -48,14 +48,14 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
     <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">who</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"DOUBLE   </span><span class="si">{</span><span class="n">item</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">who</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
-<p class="lead">It prints:</p>
+<p>It prints:</p>
 <div class="code out"><pre tabindex="0">DOUBLE   access doors: Sprinkler, Electrical
 GAP      pipe painting
 </pre></div>
 <p>That’s the whole principle. The rest is a better list.</p>
 <figure><div class="pic"><img loading="lazy" src="img/i037.png" alt="ScopeMaker coverage page showing one exclusion, fire alarm, handed to a division nobody has bought"/></div><p class="cap">ScopeMaker on its sample job. The sprinkler sub says fire alarm belongs to Division 28, and nobody has bought Division 28.</p></figure>
 <h3 id="let-your-assistant-work-in-it">Let your assistant work in it<a class="h" href="#let-your-assistant-work-in-it" aria-label="Link to this section">#</a></h3>
-<p class="lead">ScopeMaker has an MCP server. MCP is a standard plug that lets an AI assistant use a program directly. With it connected, you can ask:</p>
+<p>ScopeMaker has an MCP server. MCP is a standard plug that lets an AI assistant use a program directly. With it connected, you can ask:</p>
 <blockquote><p><b>Ask your AI:</b> In ScopeMaker, generate a Division 26 scope for the Tower B project using the defaults. Then check the project’s coverage and tell me which spec sections nobody has bought. Don’t issue anything.</p></blockquote>
 <p>“Don’t issue anything” matters. Issuing freezes a revision. Let the AI draft, and let a person sign.</p>
 <h3 id="what-it-cant-do">What it can’t do<a class="h" href="#what-it-cant-do" aria-label="Link to this section">#</a></h3>

@@ -33,14 +33,14 @@
 </pre></div>
 <p><code>add_action</code> is how a plugin gets on the schedule. It says: when WordPress starts up, do this. <code>public =&gt; false</code> keeps RFIs off the open internet.</p>
 <h3 id="part-2-the-extra-blanks">Part 2: the extra blanks<a class="h" href="#part-2-the-extra-blanks" aria-label="Link to this section">#</a></h3>
-<div class="code "><pre tabindex="0"><span class="g"><span class="k">function</span> <span class="nf">codex_rfi_fields</span><span class="p">()</span> <span class="p">{</span>
+<div class="code "><pre tabindex="0"><span class="k">function</span> <span class="nf">codex_rfi_fields</span><span class="p">()</span> <span class="p">{</span>
     <span class="k">return</span> <span class="k">array</span><span class="p">(</span>
         <span class="s1">'court'</span>  <span class="o">=&gt;</span> <span class="k">array</span><span class="p">(</span> <span class="s1">'Ball in court'</span><span class="p">,</span> <span class="s1">'text'</span> <span class="p">),</span>
         <span class="s1">'due'</span>    <span class="o">=&gt;</span> <span class="k">array</span><span class="p">(</span> <span class="s1">'Answer due'</span><span class="p">,</span> <span class="s1">'date'</span> <span class="p">),</span>
         <span class="s1">'answer'</span> <span class="o">=&gt;</span> <span class="k">array</span><span class="p">(</span> <span class="s1">'Answer'</span><span class="p">,</span> <span class="s1">'text'</span> <span class="p">),</span>
     <span class="p">);</span>
 <span class="p">}</span>
- </span>
+ 
 <span class="nx">add_action</span><span class="p">(</span> <span class="s1">'add_meta_boxes'</span><span class="p">,</span> <span class="k">function</span> <span class="p">()</span> <span class="p">{</span>
     <span class="nx">add_meta_box</span><span class="p">(</span> <span class="s1">'codex_rfi'</span><span class="p">,</span> <span class="s1">'RFI details'</span><span class="p">,</span> <span class="s1">'codex_rfi_form'</span><span class="p">,</span> <span class="s1">'codex_rfi'</span> <span class="p">);</span>
 <span class="p">}</span> <span class="p">);</span>
@@ -50,12 +50,13 @@
     <span class="k">foreach</span> <span class="p">(</span> <span class="nx">codex_rfi_fields</span><span class="p">()</span> <span class="k">as</span> <span class="nv">$key</span> <span class="o">=&gt;</span> <span class="nv">$field</span> <span class="p">)</span> <span class="p">{</span>
         <span class="nb">printf</span><span class="p">(</span>
             <span class="s1">'&lt;p&gt;&lt;label&gt;%1$s&lt;br&gt;&lt;input type="%2$s" name="codex_%3$s" value="%4$s" class="widefat"&gt;&lt;/label&gt;&lt;/p&gt;'</span><span class="p">,</span>
-            <span class="nx">esc_html</span><span class="p">(</span> <span class="nv">$field</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="p">),</span></span><span class="g"><span class="l">            <span class="nx">esc_attr</span><span class="p">(</span> <span class="nv">$field</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="p">),</span>
+            <span class="nx">esc_html</span><span class="p">(</span> <span class="nv">$field</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="p">),</span>
+            <span class="nx">esc_attr</span><span class="p">(</span> <span class="nv">$field</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="p">),</span>
             <span class="nx">esc_attr</span><span class="p">(</span> <span class="nv">$key</span> <span class="p">),</span>
             <span class="nx">esc_attr</span><span class="p">(</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$post</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s2">"codex_</span><span class="si">$key</span><span class="s2">"</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span> <span class="p">)</span>
         <span class="p">);</span>
     <span class="p">}</span>
-<span class="p">}</span></span>
+<span class="p">}</span>
 </pre></div>
 <p>The list of blanks lives in one place. To add a “Drawing” blank, add one line to <code>codex_rfi_fields</code> and the form, the saving and the storage all follow. That’s the standard detail idea from Chapter 1.</p>
 <h3 id="part-3-save-it-after-checking-id">Part 3: save it, after checking ID<a class="h" href="#part-3-save-it-after-checking-id" aria-label="Link to this section">#</a></h3>
@@ -71,7 +72,7 @@
     <span class="p">}</span>
 <span class="p">}</span> <span class="p">);</span>
 </pre></div>
-<p class="lead">This is the guard at the gate, and it asks three questions:</p>
+<p>This is the guard at the gate, and it asks three questions:</p>
 <ul>
 <li><b>Did this come from our form?</b> The nonce is a stamp that proves it.</li>
 <li><b>Is this person allowed?</b> That’s <code>current_user_can</code>.</li>
@@ -79,14 +80,14 @@
 </ul>
 <p>Leave out any one of the three and the plugin still seems to work. That’s why AI-written code needs an inspector.</p>
 <h3 id="part-4-show-the-log">Part 4: show the log<a class="h" href="#part-4-show-the-log" aria-label="Link to this section">#</a></h3>
-<div class="code "><pre tabindex="0"><span class="g"><span class="nx">add_shortcode</span><span class="p">(</span> <span class="s1">'rfi_log'</span><span class="p">,</span> <span class="k">function</span> <span class="p">()</span> <span class="p">{</span>
+<div class="code "><pre tabindex="0"><span class="nx">add_shortcode</span><span class="p">(</span> <span class="s1">'rfi_log'</span><span class="p">,</span> <span class="k">function</span> <span class="p">()</span> <span class="p">{</span>
     <span class="k">if</span> <span class="p">(</span> <span class="o">!</span> <span class="nx">current_user_can</span><span class="p">(</span> <span class="s1">'edit_posts'</span> <span class="p">)</span> <span class="p">)</span> <span class="p">{</span>
         <span class="k">return</span> <span class="s1">'&lt;p&gt;Please sign in to see the RFI log.&lt;/p&gt;'</span><span class="p">;</span>
     <span class="p">}</span>
     <span class="nv">$rfis</span> <span class="o">=</span> <span class="nx">get_posts</span><span class="p">(</span> <span class="k">array</span><span class="p">(</span>
         <span class="s1">'post_type'</span>   <span class="o">=&gt;</span> <span class="s1">'codex_rfi'</span><span class="p">,</span>
         <span class="s1">'numberposts'</span> <span class="o">=&gt;</span> <span class="mi">200</span><span class="p">,</span>
-        <span class="s1">'order'</span>       <span class="o">=&gt;</span> <span class="s1">'ASC'</span><span class="p">,</span></span>
+        <span class="s1">'order'</span>       <span class="o">=&gt;</span> <span class="s1">'ASC'</span><span class="p">,</span>
     <span class="p">)</span> <span class="p">);</span>
     <span class="nv">$html</span> <span class="o">=</span> <span class="s1">'&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;RFI&lt;/th&gt;&lt;th&gt;Ball in court&lt;/th&gt;&lt;th&gt;Due&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;'</span><span class="p">;</span>
     <span class="k">foreach</span> <span class="p">(</span> <span class="nv">$rfis</span> <span class="k">as</span> <span class="nv">$rfi</span> <span class="p">)</span> <span class="p">{</span>
@@ -101,12 +102,13 @@
         <span class="nv">$html</span> <span class="o">.=</span> <span class="nb">sprintf</span><span class="p">(</span>
             <span class="s1">'&lt;tr&gt;&lt;td&gt;%s&lt;/td&gt;&lt;td&gt;%s&lt;/td&gt;&lt;td&gt;%s&lt;/td&gt;&lt;td&gt;%s&lt;/td&gt;&lt;/tr&gt;'</span><span class="p">,</span>
             <span class="nx">esc_html</span><span class="p">(</span> <span class="nv">$rfi</span><span class="o">-&gt;</span><span class="na">post_title</span> <span class="p">),</span>
-            <span class="nx">esc_html</span><span class="p">(</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$rfi</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">'codex_court'</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span> <span class="p">),</span></span><span class="g"><span class="l">            <span class="nx">esc_html</span><span class="p">(</span> <span class="nv">$due</span> <span class="p">),</span>
+            <span class="nx">esc_html</span><span class="p">(</span> <span class="nx">get_post_meta</span><span class="p">(</span> <span class="nv">$rfi</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">'codex_court'</span><span class="p">,</span> <span class="k">true</span> <span class="p">)</span> <span class="p">),</span>
+            <span class="nx">esc_html</span><span class="p">(</span> <span class="nv">$due</span> <span class="p">),</span>
             <span class="nx">esc_html</span><span class="p">(</span> <span class="nv">$status</span> <span class="p">)</span>
         <span class="p">);</span>
     <span class="p">}</span>
     <span class="k">return</span> <span class="nv">$html</span> <span class="o">.</span> <span class="s1">'&lt;/tbody&gt;&lt;/table&gt;'</span><span class="p">;</span>
-<span class="p">}</span> <span class="p">);</span></span>
+<span class="p">}</span> <span class="p">);</span>
 </pre></div>
 <p>The rule in the middle is plain English in a hard hat. If it’s answered, say so. Otherwise, if there’s a due date and it has passed, say OVERDUE.</p>
 <h3 id="turn-it-on">Turn it on<a class="h" href="#turn-it-on" aria-label="Link to this section">#</a></h3>
@@ -118,13 +120,13 @@
 <p>You should see one Open, one OVERDUE and one Answered.</p>
 <div class="pic"><img loading="lazy" src="img/i036.png" alt="The finished RFI log, with one overdue item and one open item"/></div>
 <h3 id="inspect-it">Inspect it<a class="h" href="#inspect-it" aria-label="Link to this section">#</a></h3>
-<table class="keep"><thead><tr><th>Try this</th><th>You should get</th></tr></thead><tbody><tr><td>Open the page in a private browser window</td><td>“Please sign in”</td></tr><tr><td>Name an RFI <code>&lt;b&gt;test&lt;/b&gt;</code></td><td>The brackets show as plain text, and nothing turns bold</td></tr><tr><td>Leave the due date empty</td><td>Status is Open, not OVERDUE</td></tr><tr><td>Set the date to today</td><td>Open. It’s late tomorrow</td></tr></tbody></table></div>
-<p class="lead">Then have your assistant check the grammar:</p>
+<div class="tb"><table><thead><tr><th>Try this</th><th>You should get</th></tr></thead><tbody><tr><td>Open the page in a private browser window</td><td>“Please sign in”</td></tr><tr><td>Name an RFI <code>&lt;b&gt;test&lt;/b&gt;</code></td><td>The brackets show as plain text, and nothing turns bold</td></tr><tr><td>Leave the due date empty</td><td>Status is Open, not OVERDUE</td></tr><tr><td>Set the date to today</td><td>Open. It’s late tomorrow</td></tr></tbody></table></div>
+<p>Then have your assistant check the grammar:</p>
 <div class="code "><pre tabindex="0">docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>wordpress<span class="w"> </span>php<span class="w"> </span>-l<span class="w"> </span>wp-content/plugins/dev/codex-rfi-log/codex-rfi-log.php
 </pre></div>
 <p>It should say “No syntax errors detected.”</p>
 <h3 id="make-it-yours">Make it yours<a class="h" href="#make-it-yours" aria-label="Link to this section">#</a></h3>
-<p class="lead">Ask for one of these at a time, using the scope format from Chapter 3:</p>
+<p>Ask for one of these at a time, using the scope format from Chapter 3:</p>
 <ul>
 <li>Number RFIs automatically.</li>
 <li>Count the days late.</li>

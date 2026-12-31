@@ -7,7 +7,7 @@
 pip<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>constraints.txt<span class="w"> </span>-e<span class="w"> </span>.
 python<span class="w"> </span>-m<span class="w"> </span>osprey.seed
 </pre></div>
-<p class="lead">That loads a pretend project and prints its list:</p>
+<p>That loads a pretend project and prints its list:</p>
 <div class="code out"><pre tabindex="0">Osprey demo - Tower B
 Ingested 8 signals across 4 sources into 8 items.
 Total exposure: $279,000
@@ -20,21 +20,21 @@ Total exposure: $279,000
 </pre></div>
 <p>It also writes an Excel file and a PDF for the OAC meeting.</p>
 <h3 id="how-it-decides">How it decides<a class="h" href="#how-it-decides" aria-label="Link to this section">#</a></h3>
-<p class="lead">No magic. Three questions, weighted:</p>
-<table class="keep"><thead><tr><th>Question</th><th>Weight</th><th>How it’s measured</th></tr></thead><tbody><tr><td>How bad is it?</td><td>50%</td><td>The kind of item, the dollars, whether it blocks others</td></tr><tr><td>How soon?</td><td>40%</td><td>Days left, or how long it has sat untouched</td></tr><tr><td>How sure are we?</td><td>10%</td><td>How clearly the source said it</td></tr></tbody></table></div>
+<p>No magic. Three questions, weighted:</p>
+<div class="tb"><table><thead><tr><th>Question</th><th>Weight</th><th>How it’s measured</th></tr></thead><tbody><tr><td>How bad is it?</td><td>50%</td><td>The kind of item, the dollars, whether it blocks others</td></tr><tr><td>How soon?</td><td>40%</td><td>Days left, or how long it has sat untouched</td></tr><tr><td>How sure are we?</td><td>10%</td><td>How clearly the source said it</td></tr></tbody></table></div>
 <p>Contract notices get special treatment. If an item carries a notice deadline, its impact can’t score below 90 out of 100. Miss a notice and you can lose the right to a claim worth more than your fee. A machine should never let that slide quietly.</p>
 <p>Because it’s arithmetic, the list can explain itself. When someone asks why an item is first, you can show them. If a tool can’t tell you why, don’t let it run your day.</p>
 <figure><div class="pic"><img loading="lazy" src="img/i044.png" alt="Osprey hotlist with five items ranked, the delay notice first"/></div><p class="cap">Osprey ranking five made-up emails. Look where it put the missing fall protection. Hold that thought.</p></figure>
 <h3 id="build-the-small-version">Build the small version<a class="h" href="#build-the-small-version" aria-label="Link to this section">#</a></h3>
-<p class="lead">Here’s the same idea in one file. Save it as <code>hotlist.py</code>:</p>
-<div class="code "><pre tabindex="0"><span class="g"><span class="c1"># hotlist.py - rank what needs attention, and say why</span>
+<p>Here’s the same idea in one file. Save it as <code>hotlist.py</code>:</p>
+<div class="code "><pre tabindex="0"><span class="c1"># hotlist.py - rank what needs attention, and say why</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
  
 <span class="n">today</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="n">weight</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"notice"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"safety"</span><span class="p">:</span> <span class="mf">0.9</span><span class="p">,</span> <span class="s2">"change order"</span><span class="p">:</span> <span class="mf">0.7</span><span class="p">,</span> <span class="s2">"rfi"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">}</span>
  
 <span class="n">items</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="c1"># kind, title, dollars at stake, deadline</span></span>
+    <span class="c1"># kind, title, dollars at stake, deadline</span>
     <span class="p">(</span><span class="s2">"rfi"</span><span class="p">,</span>          <span class="s2">"RFI-112 curtain wall anchors"</span><span class="p">,</span>  <span class="mi">0</span><span class="p">,</span>       <span class="n">date</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)),</span>
     <span class="p">(</span><span class="s2">"notice"</span><span class="p">,</span>       <span class="s2">"Delay notice, site conditions"</span><span class="p">,</span> <span class="mi">180_000</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span>
     <span class="p">(</span><span class="s2">"change order"</span><span class="p">,</span> <span class="s2">"PCO-088 dock slab"</span><span class="p">,</span>             <span class="mi">45_000</span><span class="p">,</span>  <span class="n">date</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">12</span><span class="p">)),</span>
@@ -48,12 +48,13 @@ Total exposure: $279,000
     <span class="n">impact</span> <span class="o">=</span> <span class="mf">0.7</span> <span class="o">*</span> <span class="n">weight</span><span class="p">[</span><span class="n">kind</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="n">money</span>
     <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.45</span> <span class="o">*</span> <span class="n">urgency</span> <span class="o">+</span> <span class="mf">0.55</span> <span class="o">*</span> <span class="n">impact</span><span class="p">)),</span> <span class="n">days</span>
  
-<span class="n">ranked</span> <span class="o">=</span> <span class="p">[]</span></span><span class="g"><span class="l"><span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">dollars</span><span class="p">,</span> <span class="n">deadline</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
+<span class="n">ranked</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">dollars</span><span class="p">,</span> <span class="n">deadline</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
     <span class="n">points</span><span class="p">,</span> <span class="n">days</span> <span class="o">=</span> <span class="n">score</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">dollars</span><span class="p">,</span> <span class="n">deadline</span><span class="p">)</span>
     <span class="n">ranked</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">points</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">, due in </span><span class="si">{</span><span class="n">days</span><span class="si">}</span><span class="s2"> days, $</span><span class="si">{</span><span class="n">dollars</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> at stake"</span><span class="p">))</span>
  
 <span class="k">for</span> <span class="n">points</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">why</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">ranked</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">points</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">title</span><span class="si">:</span><span class="s2">32</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">why</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">points</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">title</span><span class="si">:</span><span class="s2">32</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">why</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 <div class="code out"><pre tabindex="0"> 89  Delay notice, site conditions    notice, due in 2 days, $180,000 at stake
  80  Missing guardrail, level 3       safety, due in 0 days, $0 at stake
