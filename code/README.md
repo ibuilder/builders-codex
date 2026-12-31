@@ -72,7 +72,7 @@ Every program in the book, ready to run. Python 3.11 or newer.
 | `systems/` | Workshop before 17, the organs one at a time |
 | `heat/` | Workshop before 17, wells, heat and cogeneration |
 | `opening/` | Workshop after 22, open the doors a piece at a time |
-| `hard/good_data.py` | Workshop before 28, how to solve a hard problem |
+| `hard/good_data.py` | Workshop before 29, how to solve a hard problem |
 | `ground/push.py`, `ground/watch.py` | Workshop after 16, holding back the hole |
 | `shake/` | Workshop after 16, wind and earthquakes |
 | `energy/` | Workshop before 17, energy and carbon |
@@ -82,12 +82,13 @@ Every program in the book, ready to run. Python 3.11 or newer.
 | `deal/seven_looks.py` | Workshop after 12, one tower from an idea to a tenant |
 | `insure/holes.py` | Workshop after 19, who pays when it breaks |
 | `review/` | Workshop after 12, what was here before you |
-| `punch/` | Workshop before 28, one app from start to finish |
+| `punch/` | Workshop before 29, one app from start to finish |
 | `room/` | Workshop before 17, take a room apart: exits, sprinklers, smoke detectors |
 | `files/` | Workshop after 18, what's in the file: IFC, JSON, BCF and a point cloud |
 | `pipes/` | Workshop after 18, room for a hand: cleanouts, valves, the factor of safety |
+| `subsea/` | 28, Nacre, the data center on the seabed: will it last, where the heat goes, what it costs, does being first help |
 | `address/what_fits.py`, `address/street_side.py` | Workshop after 18, from an address to a building |
-| `brain.py`, `quantum.py` | Workshop before 28, the building's brain |
+| `brain.py`, `quantum.py` | Workshop before 29, the building's brain |
 
 `body.py`, `first_ifc.py`, `files/make_room.py` and `bim/trade_colors.py` need `pip install ifcopenshell`. Run `files/make_room.py` before `files/read_step.py` and `files/report_issue.py`. They use the model it writes. `pay_app.py` needs `pip install openpyxl`. `punch/web.py` needs `pip install flask`. `tower.html` opens in a browser and needs an internet connection. The rest need nothing extra.
 Example numbers only. Not for construction, and not investment advice.

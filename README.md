@@ -9,7 +9,7 @@ by Matthew M. Emma
 
 Or download the [PDF](book/The-Builders-Codex.pdf) or the [Kindle and ebook file](book/The-Builders-Codex.epub). It's all free.
 
-566 pages, with the programs that go with it. For superintendents, project managers, estimators, developers,
+574 pages, with the programs that go with it. For superintendents, project managers, estimators, developers,
 students and anybody who has never written a line of code.
 
 > For most of history this knowledge went from one person to the next, standing side by side.
@@ -31,7 +31,7 @@ This is free because the point is better builders and better buildings. Print it
 | VII. The team and the contract | Estimate, hire, sign, insure |
 | VIII. On the job | The people, the Empire State Building, logistics, and a schedule built backward from the fire alarm |
 | IX. Open it, fill it, run it | Turnover, leasing and the three financial statements |
-| X. Case studies | A dog sanctuary, a submarine, a recovery farm, a vertical farm and a cathedral |
+| X. Case studies | A dog sanctuary, a submarine, a recovery farm, a vertical farm, a cathedral and a data center on the seabed |
 | XI. What comes next | A building's brain, and one app built from start to finish |
 
 ## The code
