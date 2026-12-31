@@ -19,6 +19,7 @@ Every program in the book, ready to run. Python 3.11 or newer.
 | `pay_app.py` | Workshop after 10, the pay application |
 | `office/overdue.bas`, `office/jobsite.sql`, `office/crm.py`, `office/followups.py` | Workshop after 10, from a macro to a CRM |
 | `forever.py` | 11, life cost |
+| `kinds/first_calls.py` | Workshop after 11, what kind of job is it |
 | `land.py` | 12, what the land is worth |
 | `warranty.py` | 12, warranty dates |
 | `level_bids.py`, `my_word.py` | 19, level the bids and keep your word |
@@ -40,7 +41,7 @@ Every program in the book, ready to run. Python 3.11 or newer.
 | `water.py`, `one_day.py`, `restrooms.py` | Workshop after 16, how a building works |
 | `website/` | Workshop before 4, one small website: Flask or PHP behind it, plain JavaScript or React in front |
 | `paper/who_pays.py`, `paper/flow_down.py` | Workshop after 19, who promised what |
-| `paper/rfi_story.py`, `paper/records.py`, `paper/new_bank.py` | Workshop after 19, follow the paper |
+| `paper/rfi_story.py`, `paper/records.py`, `paper/new_bank.py`, `paper/lien_clock.py`, `paper/waiver_check.py` | Workshop after 19, follow the paper |
 | `paper/round_trip.py`, `paper/drift.py` | Workshop after 17, from blueprint to shared model |
 | `silo/` | 17, join three departments |
 | `first_ifc.py` | 18, write a model |
