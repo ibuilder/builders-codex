@@ -127,8 +127,59 @@ A3: piece 2 is out, call the erector
 </pre></div>
 <p>Second, nobody cuts a hole in a beam because the pipe needed one. The engineer of record decides, and the best time to ask is while it’s still a line in a model. Send the holes with the shop drawings and the fabricator cuts them on the machine. Ask later and it’s a man on a lift with a torch, a welded plate and a change order.</p>
 <p>OSHA adds the rules for standing it up. The erector needs it <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.752">in writing that the concrete has reached 75 percent of its strength</a>, or enough to carry the load. Every column gets <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.755">at least four anchor rods</a>. Beams get <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.756">two bolts at each end, wrench-tight</a>, before the crane lets go.</p>
-<h3 id="who-moves">Who moves?<a class="h" href="#who-moves" aria-label="Link to this section">#</a></h3>
-<p>When two things want the same spot, somebody has to give. This is the usual order, from the one that moves last to the one that moves first. It’s a habit and not a law, so talk.</p>
+<h3 id="six-trades-and-one-goes-first">Six trades, and one goes first<a class="h" href="#six-trades-and-one-goes-first" aria-label="Link to this section">#</a></h3>
+<p>MEPSFT is every trade that lives above the ceiling:</p>
+<div class="tb"><table><thead><tr><th>Letter</th><th>Trade</th><th>What they hang</th></tr></thead><tbody><tr><td>M</td><td>Mechanical, or HVAC</td><td>The dry side is duct and air boxes. The wet side is heating and cooling pipe</td></tr><tr><td>E</td><td>Electrical</td><td>Conduit, cable tray, lights, panels</td></tr><tr><td>P</td><td>Plumbing</td><td>Drains, vents, hot and cold water, gas</td></tr><tr><td>S</td><td>Sprinkler</td><td>Mains, branches and heads</td></tr><tr><td>F</td><td>Fire alarm</td><td>Detectors, horns, and the wire between them</td></tr><tr><td>T</td><td>Telecom</td><td>Data, phones, cameras, door locks</td></tr></tbody></table></div>
+<p>Somebody has to put the first line in an empty ceiling. It’s usually the duct contractor, and Stanford wrote down why <a href="https://swap.stanford.edu/was/20150619185847mp_/http://cife.stanford.edu/sites/default/files/WP054.pdf">back in 1999</a>: his pieces are the largest and the hardest to move, so his drawing is the base everybody else draws on.</p>
+<div class="pic"><img loading="lazy" src="img/i096.png" alt="A ceiling cut in half, showing steel beams, a big insulated duct, heating and cooling pipe, a drain, a sprinkler main, water pipe, cable tray and conduit, numbered in the order they get drawn"/></div>
+<p>That’s also why he often runs the meeting:</p>
+<ul>
+<li><b>He’s the biggest.</b> A main duct can be 2 feet deep with insulation around it. A half-inch conduit can go around that. It doesn’t work the other way.</li>
+<li><b>He can’t bend.</b> His duct is made in a shop, one piece at a time. If it’s wrong, it goes back in the truck.</li>
+<li><b>He touches everybody.</b> Duct crosses every room, so he meets every other trade before they meet each other.</li>
+<li><b>He has the most to lose.</b> If he goes last, there’s no room left and he pays for it. The contractors’ own guide says a job should go to whoever has <a href="https://www.agc.org/sites/default/files/mep-spatial-coordination-requirements-for-building-information-modeling-final-4.pdf">the highest risk and the most to gain</a>.</li>
+</ul>
+<p>He leads the work. He doesn’t own the answer. The general contractor sets the dates, brings the structure and the ceiling heights, and breaks the tie when two trades won’t move. On some jobs the GC or an outside coordinator runs the whole thing. Whoever it is, put his name in the contract, and put the hours in his price.</p>
+<p><b>First to draw isn’t the same as last to move.</b> The duct goes in the model first because it’s biggest. A drain still beats it, because water only runs downhill. So before the duct man falls in love with his route, have the plumber mark the drains.</p>
+<h3 id="how-a-floor-gets-done">How a floor gets done<a class="h" href="#how-a-floor-gets-done" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>The GC posts the structure, the ceiling heights, one shared zero point, and a date for each area.</li>
+<li>The duct contractor loads his mains, with insulation and hangers. The plumber marks his drains.</li>
+<li>Heating and cooling pipe goes next, because it feeds the air boxes. Then the sprinkler mains.</li>
+<li>Then water pipe, tray, conduit, fire alarm and telecom.</li>
+<li>Put them all together and run the clash test. Fix the big ones first, since moving one duct can clear forty little ones.</li>
+<li>Meet every week, one area at a time, with somebody from each trade who’s allowed to say yes.</li>
+<li>Everybody signs, the area freezes, and the shops start cutting.</li>
+</ol>
+<p>Do the shafts and the mechanical rooms first, then the corridors. That’s where everybody has to pass, and if those work the rooms are easy.</p>
+<div class="code "><pre tabindex="0"><span class="c1"># ceiling_stack.py - does it all fit above the ceiling, and who moves when it doesn't? Inches</span>
+<span class="n">ORDER</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"steel"</span><span class="p">,</span> <span class="s2">"drain"</span><span class="p">,</span> <span class="s2">"duct"</span><span class="p">,</span> <span class="s2">"sprinkler main"</span><span class="p">,</span> <span class="s2">"HVAC pipe"</span><span class="p">,</span> <span class="s2">"cable tray"</span><span class="p">,</span> <span class="s2">"water pipe"</span><span class="p">,</span> <span class="s2">"conduit"</span><span class="p">]</span>   <span class="c1"># last to move, first</span>
+<span class="n">FLOOR_TO_FLOOR</span><span class="p">,</span> <span class="n">CEILING</span> <span class="o">=</span> <span class="mi">14</span> <span class="o">*</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">9</span> <span class="o">*</span> <span class="mi">12</span>
+ 
+<span class="k">def</span><span class="w"> </span><span class="nf">lowest</span><span class="p">(</span><span class="n">duct_high</span><span class="p">):</span>                         <span class="c1"># stack it up from the bottom of the slab, at the tightest spot</span>
+    <span class="n">stack</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"slab and deck"</span><span class="p">:</span> <span class="mf">6.5</span><span class="p">,</span> <span class="s2">"beam and fireproofing"</span><span class="p">:</span> <span class="mi">22</span><span class="p">,</span> <span class="s2">"duct"</span><span class="p">:</span> <span class="n">duct_high</span><span class="p">,</span> <span class="s2">"insulation, both sides"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+             <span class="s2">"room to hang it"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"sprinkler main"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"light and ceiling"</span><span class="p">:</span> <span class="mi">7</span><span class="p">}</span>
+    <span class="k">return</span> <span class="n">FLOOR_TO_FLOOR</span> <span class="o">-</span> <span class="nb">sum</span><span class="p">(</span><span class="n">stack</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+ 
+<span class="n">wide</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">18</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"A </span><span class="si">{</span><span class="n">wide</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">high</span><span class="si">}</span><span class="s2"> duct leaves the ceiling at </span><span class="si">{</span><span class="n">lowest</span><span class="p">(</span><span class="n">high</span><span class="p">)</span><span class="si">}</span><span class="s2"> in. We promised </span><span class="si">{</span><span class="n">CEILING</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">while</span> <span class="n">lowest</span><span class="p">(</span><span class="n">high</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">CEILING</span><span class="p">:</span>                  <span class="c1"># same opening, flatter duct</span>
+    <span class="n">high</span> <span class="o">-=</span> <span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Try </span><span class="si">{</span><span class="n">wide</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">18</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">high</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">high</span><span class="si">}</span><span class="s2">. Now it's </span><span class="si">{</span><span class="n">lowest</span><span class="p">(</span><span class="n">high</span><span class="p">)</span><span class="si">}</span><span class="s2"> in. Ask the engineer: a flat duct is noisier and takes more metal"</span><span class="p">)</span>
+ 
+<span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"conduit"</span><span class="p">,</span> <span class="s2">"duct"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"duct"</span><span class="p">,</span> <span class="s2">"drain"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"sprinkler main"</span><span class="p">,</span> <span class="s2">"HVAC pipe"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"steel"</span><span class="p">,</span> <span class="s2">"duct"</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2"> hits </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">: the </span><span class="si">{</span><span class="nb">max</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="o">=</span><span class="n">ORDER</span><span class="o">.</span><span class="n">index</span><span class="p">)</span><span class="si">}</span><span class="s2"> moves"</span><span class="p">)</span>
+</pre></div>
+<div class="code out"><pre tabindex="0">A 24 x 18 duct leaves the ceiling at 105.5 in. We promised 108
+Try 30 x 14. Now it&#x27;s 109.5 in. Ask the engineer: a flat duct is noisier and takes more metal
+conduit hits duct: the conduit moves
+duct hits drain: the duct moves
+sprinkler main hits HVAC pipe: the HVAC pipe moves
+steel hits duct: the duct moves
+</pre></div>
+<p>Two and a half inches too low, and nobody hit anything. A clash test would’ve passed it. Do this sum at the tightest spot on every floor before anybody draws a line, while the beams are still on paper.</p>
+<h3 id="when-two-things-hit-who-moves">When two things hit, who moves?<a class="h" href="#when-two-things-hit-who-moves" aria-label="Link to this section">#</a></h3>
+<p>Agree on this before the first meeting and most arguments never start. This is the usual order, from the one that moves last to the one that moves first. It’s a habit and not a law, so talk.</p>
 <ol>
 <li>The structure</li>
 <li>Drains and storm pipe, because they need slope. Forty feet at a quarter inch a foot is 10 inches of fall</li>
