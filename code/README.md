@@ -87,7 +87,7 @@ Every program in the book, ready to run. Python 3.11 or newer.
 | `files/` | Workshop after 18, what's in the file: IFC, JSON, BCF and a point cloud |
 | `pipes/` | Workshop after 18, room for a hand: cleanouts, valves, the factor of safety |
 | `subsea/` | 28, Nacre, the data center on the seabed: will it last, where the heat goes, what it costs, does being first help |
-| `address/what_fits.py`, `address/street_side.py` | Workshop after 18, from an address to a building |
+| `address/what_fits.py`, `address/test_fit.py`, `address/street_side.py` | Workshop after 18, from an address to a building |
 | `brain.py`, `quantum.py` | Workshop before 29, the building's brain |
 
 `body.py`, `first_ifc.py`, `files/make_room.py` and `bim/trade_colors.py` need `pip install ifcopenshell`. Run `files/make_room.py` before `files/read_step.py` and `files/report_issue.py`. They use the model it writes. `pay_app.py` needs `pip install openpyxl`. `punch/web.py` needs `pip install flask`. `tower.html` opens in a browser and needs an internet connection. The rest need nothing extra.
