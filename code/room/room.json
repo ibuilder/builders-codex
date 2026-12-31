@@ -1,0 +1,17 @@
+{
+  "name": "The corner restaurant",
+  "wide": 48, "deep": 36, "ceiling": 10,
+  "feet_per_person": 15,
+  "doors": [
+    {"name": "Front door", "x": 8, "y": 0, "clear": 34},
+    {"name": "Patio door", "x": 16, "y": 0, "clear": 34},
+    {"name": "Side door", "x": 48, "y": 30, "clear": 34}
+  ],
+  "tables": [[4, 8, 24, 3], [4, 16, 38, 3], [4, 24, 38, 3], [34, 4, 10, 6]],
+  "soffit": {"from": 18, "to": 20, "below_ceiling": 8},
+  "sprinklers": [[5.5, 6], [16.5, 6], [27.5, 6], [39, 6], [5.5, 18], [16.5, 18], [27.5, 18], [39, 18],
+                 [5.5, 30], [16.5, 30], [27.5, 30], [39, 30]],
+  "sprinkler_below_ceiling": 2,
+  "smoke_detectors": [[12, 18], [36, 18]],
+  "air_supplies": [[12, 9], [34, 19], [30, 30]]
+}
