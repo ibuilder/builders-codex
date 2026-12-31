@@ -83,6 +83,7 @@ Every program in the book, ready to run. Python 3.11 or newer.
 | `insure/holes.py` | Workshop after 19, who pays when it breaks |
 | `review/` | Workshop after 12, what was here before you |
 | `punch/` | Workshop before 29, one app from start to finish |
+| `address/what_fits.py`, `address/street_side.py` | Workshop after 18, from an address to a building |
 | `subsea/nobody_home.py`, `subsea/warm_water.py`, `subsea/does_it_pay.py` | Chapter 28, the data center on the seabed |
 | `brain.py`, `quantum.py` | Workshop before 29, the building's brain |
 

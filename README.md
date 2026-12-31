@@ -7,7 +7,7 @@ by Matthew M. Emma
 
 ### [Read the whole book, free (PDF)](book/The-Builders-Codex.pdf)
 
-544 pages, with the programs that go with it. For superintendents, project managers, estimators, developers,
+548 pages, with the programs that go with it. For superintendents, project managers, estimators, developers,
 students and anybody who has never written a line of code.
 
 > For most of history this knowledge went from one person to the next, standing side by side.
@@ -49,7 +49,7 @@ Professors and trainers: [TEACHING.md](TEACHING.md) says where to start for each
 
 ## Before you build anything
 
-**This is a draft, dated December 31, 2026.** No engineer, lawyer or insurance broker has reviewed it yet. It teaches. It isn't
+**First edition, December 31, 2026.** No engineer, lawyer or insurance broker has reviewed it yet. It teaches. It isn't
 engineering, legal, insurance, tax, investment or safety advice. Codes and laws change, and they're different in the
 next town. Never lift, dig, shore, energize or let anybody into a building because of a number in this book.
 
