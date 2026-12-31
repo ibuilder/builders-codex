@@ -1,0 +1,27 @@
+{
+  "name": "Neighborhood clinic",
+  "level": "Level 1",
+  "zoning": {
+    "lot_width": 45,
+    "lot_depth": 50,
+    "far": 0.8,
+    "coverage_max": 0.4,
+    "front_setback": 8,
+    "rear_setback": 8,
+    "side_setback": 5,
+    "height_limit": 11,
+    "floor_to_floor": 4.5
+  },
+  "draw": {
+    "frame": true,
+    "core": true,
+    "envelope": true,
+    "wwr": 0.35
+  },
+  "say": [
+    "add a column at 0,-18 3.5m tall"
+  ],
+  "cost_per_sf": 480,
+  "land": 1200000,
+  "net_rent_per_sf": 38
+}

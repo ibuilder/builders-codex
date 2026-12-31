@@ -1,0 +1,18 @@
+{
+	"id": "crane-picks",
+	"name": "Crane Picks",
+	"section": "field",
+	"icon": "bi-arrow-up-square",
+	"table": "em_crane_picks",
+	"version": "1.0.0",
+	"statuses": [ "Requested", "Approved", "Done" ],
+	"fields": [
+		{ "name": "item_lifted", "label": "What is being lifted", "type": "text", "required": true, "list": true },
+		{ "name": "subcontractor", "label": "Subcontractor", "type": "combo", "source": "companies", "list": true },
+		{ "name": "pick_date", "label": "Date", "type": "date", "list": true },
+		{ "name": "weight_lb", "label": "Weight (lb)", "type": "number", "list": true },
+		{ "name": "rigger", "label": "Qualified rigger", "type": "text" },
+		{ "name": "notes", "label": "Notes", "type": "textarea" },
+		{ "name": "signature", "label": "Signature", "type": "signature" }
+	]
+}

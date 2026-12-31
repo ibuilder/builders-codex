@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama, on this computer",
+      "options": { "baseURL": "http://localhost:11434/v1" },
+      "models": {
+        "gpt-oss:20b": { "name": "gpt-oss 20B", "limit": { "context": 65536, "output": 8192 } }
+      }
+    }
+  },
+  "model": "ollama/gpt-oss:20b",
+  "small_model": "ollama/gpt-oss:20b",
+  "share": "disabled",
+  "permission": { "edit": "ask", "bash": "ask", "webfetch": "ask" }
+}

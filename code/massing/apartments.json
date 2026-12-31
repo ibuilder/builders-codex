@@ -1,0 +1,29 @@
+{
+  "name": "Corner apartments",
+  "level": "Level 1",
+  "zoning": {
+    "lot_width": 30,
+    "lot_depth": 40,
+    "far": 3.0,
+    "coverage_max": 0.6,
+    "front_setback": 3,
+    "rear_setback": 9,
+    "side_setback": 0,
+    "height_limit": 23,
+    "floor_to_floor": 3.2,
+    "avg_unit_m2": 70
+  },
+  "draw": {
+    "units": true,
+    "frame": true,
+    "core": true,
+    "envelope": true
+  },
+  "say": [
+    "add a wall from -8,-16 to 8,-16 1m high",
+    "add a playground"
+  ],
+  "cost_per_sf": 310,
+  "land": 2500000,
+  "net_rent_per_sf": 34
+}

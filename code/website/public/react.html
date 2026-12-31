@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Tower B: open RFIs, in React</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="app"></div>
+<script type="module">
+import React, { useState, useEffect } from "https://esm.sh/react@19";
+import { createRoot } from "https://esm.sh/react-dom@19/client";
+import htm from "https://esm.sh/htm@3";
+const html = htm.bind(React.createElement);
+
+function Rfi({ no, subject, days }) {                       // one part, used for every row
+  return html`<li className=${days > 10 ? "late" : ""}>RFI-${no}: ${subject} (${days} days)</li>`;
+}
+function App() {
+  const [rfis, setRfis] = useState([]);                     // the facts. Change them and the page redraws itself
+  const [subject, setSubject] = useState("");
+  const load = () => fetch("/api/rfis").then(r => r.json()).then(setRfis);
+  useEffect(() => { load(); }, []);
+  async function add(event) {
+    event.preventDefault();
+    await fetch("/api/rfis", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ subject }) });
+    setSubject("");
+    load();
+  }
+  return html`
+    <h1>Open RFIs</h1>
+    <form onSubmit=${add}>
+      <input value=${subject} onChange=${e => setSubject(e.target.value)} placeholder="What's the question?" required />
+      <button>Add it</button>
+    </form>
+    <ul>${rfis.map(rfi => html`<${Rfi} key=${rfi.no} ...${rfi} />`)}</ul>`;
+}
+createRoot(document.querySelector("#app")).render(html`<${App} />`);
+</script>
+</body>
+</html>

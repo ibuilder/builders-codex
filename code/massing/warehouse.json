@@ -1,0 +1,27 @@
+{
+  "name": "Highway warehouse",
+  "level": "Level 1",
+  "zoning": {
+    "lot_width": 150,
+    "lot_depth": 100,
+    "far": 0.5,
+    "coverage_max": 0.5,
+    "front_setback": 15,
+    "rear_setback": 10,
+    "side_setback": 10,
+    "height_limit": 12,
+    "floor_to_floor": 11
+  },
+  "draw": {
+    "frame": true,
+    "envelope": true,
+    "bay": 12,
+    "wwr": 0.05
+  },
+  "say": [
+    "add a wall from 0,-32 to 0,32 11m high"
+  ],
+  "cost_per_sf": 115,
+  "land": 3000000,
+  "net_rent_per_sf": 13
+}

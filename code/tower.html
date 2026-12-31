@@ -1,0 +1,79 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A tower that knows its floors</title>
+<style>
+  body { margin: 0; font: 16px sans-serif; background: #eef1f4 }
+  #panel { position: fixed; top: 16px; left: 16px; background: #fff; padding: 12px 16px; border-radius: 6px }
+</style>
+<div id="panel">
+  <label>Week <input id="week" type="range" min="0" max="30" value="18"></label>
+  <p id="info">Click a floor</p>
+</div>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// The data: one record per floor. On a real job this comes from the model.
+const floors = [];
+for (let n = 1; n <= 20; n++) {
+  floors.push({ id: "F" + String(n).padStart(2, "0"), steel: n, skin: n + 8 });  // week finished
+}
+
+// The stage: a scene, a camera, a light and something to draw with
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 500);
+camera.position.set(55, 45, 70);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.append(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 30, 0);
+const sun = new THREE.DirectionalLight(0xffffff, 2.5);
+sun.position.set(40, 80, 50);
+scene.add(sun, new THREE.AmbientLight(0xffffff, 1.2));
+
+// One box per floor, and each box remembers its record
+const boxes = floors.map((floor, i) => {
+  const size = i < 6 ? 24 : 16;                       // a setback at floor 7
+  const box = new THREE.Mesh(
+    new THREE.BoxGeometry(size, 2.7, size),
+    new THREE.MeshStandardMaterial());
+  box.position.y = i * 3 + 1.5;
+  box.userData = floor;
+  scene.add(box);
+  return box;
+});
+
+// Move the slider and the job moves with it
+const week = document.getElementById("week");
+const status = f => +week.value >= f.skin ? "enclosed" : +week.value >= f.steel ? "steel up" : "not started";
+const colors = { "enclosed": 0x5b8fb9, "steel up": 0xc8553d };
+function update() {
+  for (const box of boxes) {
+    const now = status(box.userData);
+    box.visible = now !== "not started";
+    if (box.visible) box.material.color.set(colors[now]);
+  }
+}
+week.oninput = update;
+update();
+
+// Click: shoot a line from the eye through the mouse and see what it hits
+const ray = new THREE.Raycaster();
+renderer.domElement.onclick = e => {
+  ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera);
+  const hit = ray.intersectObjects(boxes.filter(b => b.visible))[0];
+  if (hit) {
+    const f = hit.object.userData;
+    document.getElementById("info").textContent = `${f.id}: ${status(f)} in week ${week.value}`;
+  }
+};
+
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>

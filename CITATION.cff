@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this book in a class or a paper, please cite it like this."
+type: software
+title: "The Builder's Codex: Coding for Construction. A Guide for the Modern Master Builder, from First Command to Final Certificate"
+authors:
+  - family-names: Emma
+    given-names: "Matthew M."
+date-released: 2026-12-30
+version: "draft-2026-12-30"
+url: "https://github.com/ibuilder/builders-codex"
+preferred-citation:
+  type: book
+  title: "The Builder's Codex: Coding for Construction"
+  authors:
+    - family-names: Emma
+      given-names: "Matthew M."
+  year: 2026
+  url: "https://github.com/ibuilder/builders-codex"

@@ -1,0 +1,9 @@
+{
+  "data_date": "2027-03-01",
+  "activities": [
+    {"id": "A10", "name": "Excavate", "duration_days": 5, "predecessors": []},
+    {"id": "A20", "name": "Footings", "duration_days": 8, "predecessors": ["A10"]},
+    {"id": "A30", "name": "Underground MEP", "duration_days": 6, "predecessors": ["A10"]},
+    {"id": "A40", "name": "Slab on grade", "duration_days": 4, "predecessors": ["A20", "A30"]}
+  ]
+}
