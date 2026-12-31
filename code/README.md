@@ -31,6 +31,7 @@ Every program in the book, ready to run. Python 3.11 or newer.
 | `docks.py` | 20, trucks and unloading spots |
 | `daily.py` | 20, the daily log |
 | `hoist.py` | 21, hoist capacity |
+| `hoist_people.py` | Workshop after 21, everything goes up |
 | `lift_check.py`, `steps.py` | Workshop after 21, the big iron |
 | `backward.py` | 22, schedule from the fire alarm back |
 | `startup/wake_up.py` | Workshop after 22, turn the building on |
