@@ -9,7 +9,7 @@ by Matthew M. Emma
 
 Or download the [PDF](book/The-Builders-Codex.pdf) or the [Kindle and ebook file](book/The-Builders-Codex.epub). It's all free.
 
-598 pages, with the programs that go with it. For superintendents, project managers, estimators, developers,
+592 pages, with the programs that go with it. For superintendents, project managers, estimators, developers,
 students and anybody who has never written a line of code.
 
 > For most of history this knowledge went from one person to the next, standing side by side.
@@ -40,7 +40,7 @@ Everything is in [`code/`](code/), and [its README](code/README.md) says which c
 You need Python 3.11 or newer. Most files need nothing else:
 
 ```bash
-git clone https://github.com/ibuilder/builders-codex
+git clone --depth 1 https://github.com/ibuilder/builders-codex
 cd builders-codex/code
 python cpm.py
 ```

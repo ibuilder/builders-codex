@@ -4,14 +4,14 @@ Every program in the book, ready to run. Python 3.11 or newer.
 
 | File | Chapter |
 | --- | --- |
-| `tower.html` | How we got here, a tower in a web page |
+| `tower.html`, `history/thick_walls.py` | How we got here, a tower in a web page, and why brick stopped going up |
 | `currents.py`, `electrify.py` | The city is a machine, electricity |
 | `compose.yaml` | 4, WordPress on your own computer |
 | `crane-picks/` | 5, an eManager module |
 | `codex-rfi-log/` | 6, your first plugin |
 | `basics/one_pour.py` | Workshop after 2, the alphabet of code |
 | `ground/footing.py` | Workshop after 16, what's under it |
-| `model_fit.py` | Workshop after 3, which free AI model fits |
+| `model_fit.py`, `codex-starter/` | Workshop after 3, which free AI model fits, and the starter kit |
 | `gaps.py` | 7, scope gaps |
 | `cpm.py`, `job.json` | 8, critical path |
 | `line_of_balance.py`, `ppc.py` | Workshop after 8, scheduling |
@@ -24,7 +24,8 @@ Every program in the book, ready to run. Python 3.11 or newer.
 | `warranty.py` | 12, warranty dates |
 | `level_bids.py`, `my_word.py` | 19, level the bids and keep your word |
 | `gc_budget.py`, `labor_curve.py` | Workshop after 19, general conditions and labor |
-| `learn/path.py` | Workshop after 19, where builders learn |
+| `learn/path.py`, `learn/renew.py` | Workshops after 19, where builders learn, and whose license runs out |
+| `learn/pass_it_on.py` | 29, teach somebody |
 | `notice.py` | Workshop after 19, protect the job |
 | `fatigue.py`, `crew_care.py` | Workshop before 20, lead with love |
 | `office/morning.py`, `office/actions.py`, `office/photos.py`, `office/hours_back.py` | Workshop before 20, the builder's day |
@@ -97,11 +98,21 @@ Every program in the book, ready to run. Python 3.11 or newer.
 `body.py`, `first_ifc.py`, `files/make_room.py` and `bim/trade_colors.py` need `pip install ifcopenshell`. Run `files/make_room.py` before `files/read_step.py` and `files/report_issue.py`. They use the model it writes. `pay_app.py` needs `pip install openpyxl`. `punch/web.py` needs `pip install flask`. `tower.html` opens in a browser and needs an internet connection. The rest need nothing extra.
 Example numbers only. Not for construction, and not investment advice.
 
+Most programs run by themselves: `python cpm.py`, from the folder the file is in. These need something from you first:
+
+| Program | Give it |
+| --- | --- |
+| `body.py` | A model: `python body.py my-building.ifc`. `python first_ifc.py` makes a small one |
+| `office/photos.py` | Where the photos are and where they go: `python photos.py from_phone job_photos` |
+| `office/followups.py` | `python crm.py` running in another window |
+| `punch/backup.py` | A punch list to copy. Start `python web.py` once and add an item |
+| `codex-starter/ask.py` | A question and a file: `python ask.py daily sample-job/notes.txt` |
+
 `office/crm.py` has no login, so it only answers your own computer. Don't put it on the internet. `office/overdue.bas` goes in Excel's macro editor; it was tested in LibreOffice, not in Excel.
 
 `lift_check.py` asks questions. It does not approve a lift.
 
-`massing/` needs the Massing repository and its Python packages. From inside `codex-examples/massing`:
+`massing/` needs the Massing repository and its Python packages. From inside the `massing` folder:
 
 ```
 git clone --depth 1 https://github.com/ibuilder/massing

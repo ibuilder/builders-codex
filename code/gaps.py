@@ -1,3 +1,4 @@
+# gaps.py - what does the job need that nobody bought, and what did two people buy?
 needed = {"firestopping", "access doors", "fire alarm", "pipe painting", "roof patching"}
 
 bought = {

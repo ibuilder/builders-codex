@@ -1,5 +1,5 @@
 # check.py - what can this computer run? Nothing is installed or changed.
-import os, platform, shutil, subprocess
+import os, platform, shutil
 
 def memory_gb():
     if platform.system() == "Windows":

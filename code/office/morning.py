@@ -1,5 +1,5 @@
 # morning.py - the five-minute brief: what a superintendent needs to know before the gate opens
-import pathlib, sqlite3, sys
+import pathlib, sqlite3
 from datetime import date, timedelta
 HERE = pathlib.Path(__file__).parent
 TODAY = date(2027, 3, 2)                       # change to date.today() on a real job
