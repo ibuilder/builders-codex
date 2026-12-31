@@ -50,6 +50,7 @@ Every program in the book, ready to run. Python 3.11 or newer.
 | `lod.py`, `five_d.py` | Workshops after 18, LOD and 5D |
 | `property/lease_left.py`, `property/fixture.py`, `property/paper_clash.py` | Workshop before 13, what you own when you own it |
 | `money/size_loan.py`, `money/twice.py`, `money/portfolio.py`, `money/next_buyer.py` | Workshop after 15, other people's money |
+| `owner_view.py` | Workshop after 19, the business of building |
 | `proforma.py` | 13, a simple pro forma |
 | `height.py` | 13, economic height |
 | `six_buildings.py`, `hotel_swing.py` | 13, a pro forma for each building type |
