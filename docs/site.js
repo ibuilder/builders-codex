@@ -1,0 +1,11 @@
+(()=>{const d=document,b=d.body,r=d.documentElement;const S={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+d.querySelectorAll('.m').forEach(x=>x.onclick=()=>{const o=b.classList.toggle('open');x.setAttribute('aria-expanded',o)});
+d.getElementById('th').onclick=()=>{const dark=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark';S.s('codex-theme',r.dataset.theme)};
+d.querySelectorAll('.code').forEach(c=>{if(c.classList.contains('out'))return;const t=d.createElement('button');t.textContent='Copy';t.onclick=async()=>{try{await navigator.clipboard.writeText(c.querySelector('pre').textContent);t.textContent='Copied'}catch(e){t.textContent='Select and copy'}setTimeout(()=>t.textContent='Copy',1500)};c.append(t)});
+const cur=d.querySelector('aside a[aria-current]');if(cur){const a=d.querySelector('aside');a.scrollTop=cur.offsetTop-a.clientHeight/2}
+const pg=location.pathname.split('/').pop();if(cur)S.s('codex-last',JSON.stringify([pg,cur.textContent]));
+const res=d.getElementById('resume');if(res){try{const l=JSON.parse(S.g('codex-last'));if(l){res.href=l[0];res.textContent='Keep reading: '+l[1];res.hidden=false}}catch(e){}}
+const q=d.getElementById('q'),h=d.getElementById('hits'),t=d.getElementById('list');let ix;
+if(q)q.oninput=async()=>{const w=q.value.trim().toLowerCase();if(w.length<2){h.replaceChildren();t.hidden=false;return}t.hidden=true;ix=ix||await(await fetch('search.json')).json();if(q.value.trim().toLowerCase()!==w)return;
+const ws=w.split(/\s+/),f=[];for(const e of ix){const T=(e[1]+' '+e[2]).toLowerCase(),L=e[3].toLowerCase();if(!ws.every(x=>T.includes(x)||L.includes(x)))continue;let s=T.includes(w)?50:0;s+=Math.min(20,L.split(w).length*3)+ws.filter(x=>T.includes(x)).length*8;f.push([s,e,L])}
+f.sort((x,y)=>y[0]-x[0]);h.replaceChildren(...f.slice(0,30).map(([,e,L])=>{const a=d.createElement('a');a.href=e[0];a.append(e[2]||e[1]);const m=d.createElement('small');let i=L.indexOf(w);if(i<0)i=L.indexOf(ws[0]);i=Math.max(0,i-50);m.textContent=(e[2]?e[1]+': ':'')+(i?'\u2026':'')+e[3].slice(i,i+130)+'\u2026';a.append(m);a.onclick=()=>b.classList.remove('open');return a}));if(!f.length){const p=d.createElement('p');p.textContent='Nothing found for \u201c'+q.value+'\u201d.';h.append(p)}}})();

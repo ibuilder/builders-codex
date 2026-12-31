@@ -3,9 +3,11 @@
 **A Guide for the Modern Master Builder, from First Command to Final Certificate**
 by Matthew M. Emma
 
-<a href="book/The-Builders-Codex.pdf"><img src="docs/cover.jpg" alt="Cover: two builders stand in a cathedral nave whose stone arches turn to steel and then to light, looking at a glowing tower" width="420"></a>
+<a href="https://ibuilder.github.io/builders-codex/"><img src="docs/cover.jpg" alt="Cover: two builders stand in a cathedral nave whose stone arches turn to steel and then to light, looking at a glowing tower" width="420"></a>
 
-### [Read the whole book, free (PDF)](book/The-Builders-Codex.pdf)
+### [Read it online](https://ibuilder.github.io/builders-codex/)
+
+Or download the [PDF](book/The-Builders-Codex.pdf) or the [Kindle and ebook file](book/The-Builders-Codex.epub). It's all free.
 
 548 pages, with the programs that go with it. For superintendents, project managers, estimators, developers,
 students and anybody who has never written a line of code.
