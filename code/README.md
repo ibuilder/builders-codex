@@ -72,7 +72,7 @@ Every program in the book, ready to run. Python 3.11 or newer.
 | `systems/` | Workshop before 17, the organs one at a time |
 | `heat/` | Workshop before 17, wells, heat and cogeneration |
 | `opening/` | Workshop after 22, open the doors a piece at a time |
-| `hard/good_data.py` | Workshop before 28, how to solve a hard problem |
+| `hard/good_data.py` | Workshop before 29, how to solve a hard problem |
 | `ground/push.py`, `ground/watch.py` | Workshop after 16, holding back the hole |
 | `shake/` | Workshop after 16, wind and earthquakes |
 | `energy/` | Workshop before 17, energy and carbon |
@@ -82,8 +82,9 @@ Every program in the book, ready to run. Python 3.11 or newer.
 | `deal/seven_looks.py` | Workshop after 12, one tower from an idea to a tenant |
 | `insure/holes.py` | Workshop after 19, who pays when it breaks |
 | `review/` | Workshop after 12, what was here before you |
-| `punch/` | Workshop before 28, one app from start to finish |
-| `brain.py`, `quantum.py` | Workshop before 28, the building's brain |
+| `punch/` | Workshop before 29, one app from start to finish |
+| `subsea/nobody_home.py`, `subsea/warm_water.py`, `subsea/does_it_pay.py` | Chapter 28, the data center on the seabed |
+| `brain.py`, `quantum.py` | Workshop before 29, the building's brain |
 
 `body.py`, `first_ifc.py` and `bim/trade_colors.py` need `pip install ifcopenshell`. `pay_app.py` needs `pip install openpyxl`. `punch/web.py` needs `pip install flask`. `tower.html` opens in a browser and needs an internet connection. The rest need nothing extra.
 Example numbers only. Not for construction, and not investment advice.
