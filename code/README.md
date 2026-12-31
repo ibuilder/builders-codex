@@ -4,12 +4,11 @@ Every program in the book, ready to run. Python 3.11 or newer.
 
 | File | Chapter |
 | --- | --- |
-| `tower.html`, `history/thick_walls.py` | How we got here, a tower in a web page, and why brick stopped going up |
-| `currents.py`, `electrify.py` | The city is a machine, electricity |
+| `basics/one_pour.py` | Workshop after 2, the alphabet of code |
+| `history/thick_walls.py`, `currents.py`, `electrify.py`, `tower.html` | Workshop after 2, go back and run the history |
 | `compose.yaml` | 4, WordPress on your own computer |
 | `crane-picks/` | 5, an eManager module |
 | `codex-rfi-log/` | 6, your first plugin |
-| `basics/one_pour.py` | Workshop after 2, the alphabet of code |
 | `ground/footing.py` | Workshop after 16, what's under it |
 | `model_fit.py`, `codex-starter/` | Workshop after 3, which free AI model fits, and the starter kit |
 | `gaps.py` | 7, scope gaps |
