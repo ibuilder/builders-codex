@@ -57,7 +57,7 @@ Every program in the book, ready to run. Python 3.11 or newer.
 | `six_buildings.py`, `hotel_swing.py` | 13, a pro forma for each building type |
 | `development.py` | 14, the 8% test |
 | `waterfall.py` | 15, the joint venture split |
-| `three_statements.py`, `wip.py` | Workshop after 22, the three statements |
+| `three_statements.py`, `wip.py`, `big_checks.py` | Workshop after 22, the three statements |
 | `rooms.py` | 23, rooms to money |
 | `deep.py` | 24, the weight of the water |
 | `beds.py` | 25, what a bed has to earn |
