@@ -77,6 +77,7 @@ Every program in the book, ready to run. Python 3.11 or newer.
 | `shake/` | Workshop after 16, wind and earthquakes |
 | `energy/` | Workshop before 17, energy and carbon |
 | `estimate/` | Workshop after 19, estimate by hand |
+| `sets/` | Workshop after 19, from the first sketch to the first shovel |
 | `buyout/shrink.py`, `buyout/ledger.py` | Workshop after 19, contingency and buyout |
 | `labor/` | Workshop after 19, the crew and prevailing wage |
 | `deal/seven_looks.py` | Workshop after 12, one tower from an idea to a tenant |
