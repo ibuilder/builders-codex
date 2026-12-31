@@ -3,9 +3,11 @@
 **A Guide for the Modern Master Builder, from First Command to Final Certificate**
 by Matthew M. Emma
 
+<a href="book/The-Builders-Codex.pdf"><img src="docs/cover.jpg" alt="Cover: two builders stand in a cathedral nave whose stone arches turn to steel and then to light, looking at a glowing tower" width="420"></a>
+
 ### [Read the whole book, free (PDF)](book/The-Builders-Codex.pdf)
 
-532 pages, with the programs that go with it. For superintendents, project managers, estimators, developers,
+538 pages, with the programs that go with it. For superintendents, project managers, estimators, developers,
 students and anybody who has never written a line of code.
 
 > For most of history this knowledge went from one person to the next, standing side by side.
