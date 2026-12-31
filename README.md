@@ -9,7 +9,7 @@ by Matthew M. Emma
 
 Or download the [PDF](book/The-Builders-Codex.pdf) or the [Kindle and ebook file](book/The-Builders-Codex.epub). It's all free.
 
-592 pages, with the programs that go with it. For superintendents, project managers, estimators, developers,
+591 pages, with the programs that go with it. For superintendents, project managers, estimators, developers,
 students and anybody who has never written a line of code.
 
 > For most of history this knowledge went from one person to the next, standing side by side.
