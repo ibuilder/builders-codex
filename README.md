@@ -9,7 +9,7 @@ by Matthew M. Emma
 
 Or download the [PDF](book/The-Builders-Codex.pdf) or the [Kindle and ebook file](book/The-Builders-Codex.epub). It's all free.
 
-587 pages, with the programs that go with it. For superintendents, project managers, estimators, developers,
+596 pages, with the programs that go with it. For superintendents, project managers, estimators, developers,
 students and anybody who has never written a line of code.
 
 > For most of history this knowledge went from one person to the next, standing side by side.
@@ -21,18 +21,24 @@ This is free because the point is better builders and better buildings. Print it
 
 ## What's in it
 
+It's laid out like a first-year textbook. Each part opens with what you'll learn and closes with key words, review
+questions and problems. The odd answers are in the back.
+
 | Part | What you'll do |
 | --- | --- |
-| How we got here | From the pyramids to the browser |
-| I to III. The tools | Set up a computer, learn the alphabet of code, put AI to work, run WordPress on a job, write scopes and schedules |
-| IV. The idea, the land and the permission | Read the land, find out what was there before, get approval |
-| V. The deal | Pro forma, developer's budget, joint venture waterfall, construction loan |
-| VI. The whole building | Foundations, structure, systems, energy and one shared model |
-| VII. The team and the contract | Estimate, hire, sign, insure |
-| VIII. On the job | The people, the Empire State Building, logistics, and a schedule built backward from the fire alarm |
-| IX. Open it, fill it, run it | Turnover, leasing and the three financial statements |
-| X. Case studies | A dog sanctuary, a submarine, a recovery farm, a vertical farm, a cathedral and a data center on the seabed |
-| XI. What comes next | A building's brain, and one app built from start to finish |
+| I. Where we come from | Go from the pyramids to the browser, and see how steam, rail and electricity built the city |
+| II. A builder's second language | Start at zero: what a variable is, then your first programs |
+| III. Building science | Learn what holds a building up, what runs through it, what it burns and how to make it last |
+| IV. Development | Walk a job from idea to tenant. Pro forma, budget, waterfall, loan |
+| V. Acquisition | Learn what owning land means, read a site, get approval |
+| VI. Design | Follow the drawings from sketch to construction set, and build one shared model |
+| VII. Preconstruction | Estimate, bid, schedule, staff, sign and insure |
+| VIII. Construction | Lead the crew, lift, pour, watch the weather, get paid. The Empire State Building is the teacher |
+| IX. Occupancy | Work backward from the fire alarm, turn the building on, open the doors |
+| X. Operations | Read the three financial statements, run the building, give it a brain |
+| XI. The builder's software | Put AI to work, run WordPress on a job, build an app |
+| XII. Case studies | A dog sanctuary, a submarine, a recovery farm, a vertical farm, a cathedral and a data center on the seabed |
+| XIII. A life in building | Keep learning, solve hard problems, teach somebody |
 
 ## The code
 

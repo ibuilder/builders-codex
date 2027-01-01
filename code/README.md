@@ -4,95 +4,95 @@ Every program in the book, ready to run. Python 3.11 or newer.
 
 | File | Chapter |
 | --- | --- |
-| `basics/one_pour.py` | Workshop after 2, the alphabet of code |
-| `history/thick_walls.py`, `currents.py`, `electrify.py`, `tower.html` | Workshop after 2, go back and run the history |
-| `compose.yaml` | 4, WordPress on your own computer |
-| `crane-picks/` | 5, an eManager module |
-| `codex-rfi-log/` | 6, your first plugin |
-| `ground/footing.py` | Workshop after 16, what's under it |
-| `model_fit.py`, `codex-starter/` | Workshop after 3, which free AI model fits, and the starter kit |
-| `gaps.py` | 7, scope gaps |
-| `cpm.py`, `job.json` | 8, critical path |
-| `line_of_balance.py`, `ppc.py` | Workshop after 8, scheduling |
-| `hotlist.py` | 9, what needs you today |
-| `pay_app.py` | Workshop after 10, the pay application |
-| `office/overdue.bas`, `office/jobsite.sql`, `office/crm.py`, `office/followups.py` | Workshop after 10, from a macro to a CRM |
-| `forever.py` | 11, life cost |
-| `kinds/first_calls.py` | Workshop after 11, what kind of job is it |
-| `land.py` | 12, what the land is worth |
-| `warranty.py` | 12, warranty dates |
-| `level_bids.py`, `my_word.py` | 19, level the bids and keep your word |
-| `gc_budget.py`, `labor_curve.py` | Workshop after 19, general conditions and labor |
-| `learn/path.py`, `learn/renew.py` | Workshops after 19, where builders learn, and whose license runs out |
-| `learn/pass_it_on.py` | 29, teach somebody |
-| `notice.py` | Workshop after 19, protect the job |
-| `fatigue.py`, `crew_care.py` | Workshop before 20, lead with love |
-| `office/morning.py`, `office/actions.py`, `office/photos.py`, `office/hours_back.py` | Workshop before 20, the builder's day |
-| `docks.py` | 20, trucks and unloading spots |
-| `daily.py` | 20, the daily log |
-| `hoist.py` | 21, hoist capacity |
-| `hoist_people.py` | Workshop after 21, everything goes up |
-| `lift_check.py`, `steps.py` | Workshop after 21, the big iron |
-| `backward.py` | 22, schedule from the fire alarm back |
-| `startup/wake_up.py` | Workshop after 22, turn the building on |
-| `bad_day.py` | 22, break the schedule on purpose |
-| `exits.py`, `ready.py` | Workshop after 12, permission to build |
-| `body.py` | 16, sort a model into body parts |
-| `zipper.py` | 16, lose one column |
-| `water.py`, `one_day.py`, `restrooms.py` | Workshop after 16, how a building works |
-| `website/` | Workshop before 4, one small website: Flask or PHP behind it, plain JavaScript or React in front |
-| `paper/who_pays.py`, `paper/flow_down.py` | Workshop after 19, who promised what |
-| `paper/rfi_story.py`, `paper/records.py`, `paper/new_bank.py`, `paper/lien_clock.py`, `paper/waiver_check.py` | Workshop after 19, follow the paper |
-| `paper/round_trip.py`, `paper/drift.py` | Workshop after 17, from blueprint to shared model |
-| `silo/` | 17, join three departments |
-| `first_ifc.py` | 18, write a model |
-| `massing/` | Workshop after 18, build any project with Massing and AI |
-| `lod.py`, `five_d.py` | Workshops after 18, LOD and 5D |
-| `property/lease_left.py`, `property/fixture.py`, `property/paper_clash.py` | Workshop before 13, what you own when you own it |
-| `money/size_loan.py`, `money/twice.py`, `money/portfolio.py`, `money/next_buyer.py` | Workshop after 15, other people's money |
-| `owner_view.py` | Workshop after 19, the business of building |
-| `proforma.py` | 13, a simple pro forma |
-| `height.py` | 13, economic height |
-| `six_buildings.py`, `hotel_swing.py` | 13, a pro forma for each building type |
-| `development.py` | 14, the 8% test |
-| `waterfall.py` | 15, the joint venture split |
-| `three_statements.py`, `wip.py`, `big_checks.py` | Workshop after 22, the three statements |
-| `rooms.py` | 23, rooms to money |
-| `deep.py` | 24, the weight of the water |
-| `beds.py` | 25, what a bed has to earn |
-| `feed_town.py`, `crew.py` | 26, feed a town and staff the farm |
-| `arch.py`, `level_vault.py`, `stone_by_stone.py` | 27, the cathedral |
+| `basics/one_pour.py` | 4.1. The alphabet of code |
+| `history/thick_walls.py`, `currents.py`, `electrify.py`, `tower.html` | 4.3. Go back and run the history |
+| `body.py` | 5. Sort a model into body parts |
+| `zipper.py` | 5. Lose one column |
+| `tower/sway.py` | 5. The weight that keeps a tower still |
+| `ground/footing.py` | 5.1. What's under it |
+| `ground/push.py`, `ground/watch.py` | 5.2. Holding back the hole |
+| `shake/` | 5.3. Wind and earthquakes |
+| `water.py`, `one_day.py`, `restrooms.py` | 6. How a building works |
+| `systems/` | 6.1. The organs one at a time |
+| `room/` | 6.2. Take a room apart: exits, sprinklers, smoke detectors |
+| `heat/` | 6.3. Wells, heat and cogeneration |
+| `energy/` | 7. Energy and carbon |
+| `forever.py` | 8. Life cost |
+| `land.py` | 9. What the land is worth |
+| `warranty.py` | 9. Warranty dates |
+| `deal/seven_looks.py` | 9.1. One tower from an idea to a tenant |
+| `kinds/first_calls.py` | 10. What kind of job is it |
+| `proforma.py` | 11. A simple pro forma |
+| `height.py` | 11. Economic height |
+| `six_buildings.py`, `hotel_swing.py` | 11. A pro forma for each building type |
+| `development.py` | 12. The 8% test |
+| `waterfall.py` | 13. The joint venture split |
+| `money/size_loan.py`, `money/twice.py`, `money/portfolio.py`, `money/next_buyer.py` | 14. Other people's money |
+| `property/lease_left.py`, `property/fixture.py`, `property/paper_clash.py` | 15. What you own when you own it |
+| `land/` | 16. Read the land |
+| `review/` | 16.1. What was here before you |
+| `exits.py`, `ready.py` | 17. Permission to build |
+| `sets/` | 18. From the first sketch to the first shovel |
+| `access/` | 18.1. Everybody gets in |
+| `paper/round_trip.py`, `paper/drift.py` | 19. From blueprint to shared model |
+| `first_ifc.py` | 20. Write a model |
+| `files/` | 20.1. What's in the file: IFC, JSON, BCF and a point cloud |
+| `lod.py`, `five_d.py` | 20.2, 26. LOD and 5D |
+| `bim/` | 20.3. More than a pretty picture |
+| `pipes/` | 20.4. Room for a hand: cleanouts, valves, the factor of safety |
+| `massing/` | 21. Build any project with Massing and AI |
+| `address/what_fits.py`, `address/test_fit.py`, `address/street_side.py` | 21.1. From an address to a building |
+| `level_bids.py`, `my_word.py` | 22. Level the bids and keep your word |
+| `estimate/` | 22.1. Estimate by hand |
+| `gaps.py` | 23. Scope gaps |
+| `buyout/shrink.py`, `buyout/ledger.py` | 23.1. Contingency and buyout |
+| `cpm.py`, `job.json` | 24. Critical path |
+| `line_of_balance.py`, `ppc.py` | 24.1. Scheduling |
+| `gc_budget.py`, `labor_curve.py` | 25. General conditions and labor |
+| `labor/` | 25.1. The crew and prevailing wage |
+| `paper/who_pays.py`, `paper/flow_down.py` | 27. Who promised what |
+| `notice.py` | 28. Protect the job |
+| `insure/holes.py` | 28.1. Who pays when it breaks |
+| `fatigue.py`, `crew_care.py` | 29. Lead with love |
+| `office/morning.py`, `office/actions.py`, `office/photos.py`, `office/hours_back.py` | 29.1. The builder's day |
+| `docks.py` | 30. Trucks and unloading spots |
+| `daily.py` | 30. The daily log |
+| `empire/` | 30.1. Nine months to a building |
+| `hoist.py` | 31. Hoist capacity |
+| `trucks/` | 31.1. Getting it there |
+| `hoist_people.py` | 31.2. Everything goes up |
+| `weather/` | 31.3, 32. Weather and working around people |
+| `sitewater/site_water.py` | 31.4. Water comes first |
+| `existing/trust.py` | 32.1. The old building nobody drew |
+| `lift_check.py`, `steps.py` | 33. The big iron |
+| `paper/rfi_story.py`, `paper/records.py`, `paper/new_bank.py`, `paper/lien_clock.py`, `paper/waiver_check.py` | 34. Follow the paper |
+| `pay_app.py` | 34.1. The pay application |
+| `owner_view.py` | 34.2. The business of building |
+| `backward.py` | 35. Schedule from the fire alarm back |
+| `bad_day.py` | 35. Break the schedule on purpose |
+| `startup/wake_up.py` | 35.1. Turn the building on |
+| `opening/` | 36. Open the doors a piece at a time |
+| `three_statements.py`, `wip.py`, `big_checks.py` | 37. The three statements |
+| `brain.py`, `quantum.py` | 38. The building's brain |
+| `website/` | 39.1. One small website: Flask or PHP behind it, plain JavaScript or React in front |
+| `model_fit.py`, `codex-starter/` | 40.1. Which free AI model fits, and the starter kit |
+| `compose.yaml` | 41. WordPress on your own computer |
+| `crane-picks/` | 42. An eManager module |
+| `codex-rfi-log/` | 43. Your first plugin |
+| `office/overdue.bas`, `office/jobsite.sql`, `office/crm.py`, `office/followups.py` | 44. From a macro to a CRM |
+| `hotlist.py` | 45. What needs you today |
+| `silo/` | 47. Join three departments |
+| `punch/` | 48. One app from start to finish |
+| `rooms.py` | 49. Rooms to money |
+| `deep.py` | 50. The weight of the water |
+| `beds.py` | 51. What a bed has to earn |
+| `feed_town.py`, `crew.py` | 52. Feed a town and staff the farm |
+| `arch.py`, `level_vault.py`, `stone_by_stone.py` | 53. The cathedral |
+| `subsea/` | 54. Nacre, the data center on the seabed: will it last, where the heat goes, what it costs, does being first help |
+| `learn/path.py`, `learn/renew.py` | 55, 55.1. Where builders learn, and whose license runs out |
+| `hard/good_data.py` | 56. How to solve a hard problem |
+| `learn/pass_it_on.py` | 57. Teach somebody |
 | `pocket.py` | Appendix D, field math |
-| `land/` | Workshop after 12, read the land |
-| `access/` | Workshop after 12, everybody gets in |
-| `bim/` | Workshop after 18, more than a pretty picture |
-| `empire/` | Workshop after 20, nine months to a building |
-| `trucks/` | Workshop after 21, getting it there |
-| `weather/` | Workshops after 21, weather and working around people |
-| `sitewater/site_water.py` | Workshop after 21, water comes first |
-| `existing/trust.py` | Workshop after 21, the old building nobody drew |
-| `tower/sway.py` | 16, the weight that keeps a tower still |
-| `systems/` | Workshop before 17, the organs one at a time |
-| `heat/` | Workshop before 17, wells, heat and cogeneration |
-| `opening/` | Workshop after 22, open the doors a piece at a time |
-| `hard/good_data.py` | Workshop before 29, how to solve a hard problem |
-| `ground/push.py`, `ground/watch.py` | Workshop after 16, holding back the hole |
-| `shake/` | Workshop after 16, wind and earthquakes |
-| `energy/` | Workshop before 17, energy and carbon |
-| `estimate/` | Workshop after 19, estimate by hand |
-| `sets/` | Workshop after 19, from the first sketch to the first shovel |
-| `buyout/shrink.py`, `buyout/ledger.py` | Workshop after 19, contingency and buyout |
-| `labor/` | Workshop after 19, the crew and prevailing wage |
-| `deal/seven_looks.py` | Workshop after 12, one tower from an idea to a tenant |
-| `insure/holes.py` | Workshop after 19, who pays when it breaks |
-| `review/` | Workshop after 12, what was here before you |
-| `punch/` | Workshop before 29, one app from start to finish |
-| `room/` | Workshop before 17, take a room apart: exits, sprinklers, smoke detectors |
-| `files/` | Workshop after 18, what's in the file: IFC, JSON, BCF and a point cloud |
-| `pipes/` | Workshop after 18, room for a hand: cleanouts, valves, the factor of safety |
-| `subsea/` | 28, Nacre, the data center on the seabed: will it last, where the heat goes, what it costs, does being first help |
-| `address/what_fits.py`, `address/test_fit.py`, `address/street_side.py` | Workshop after 18, from an address to a building |
-| `brain.py`, `quantum.py` | Workshop before 29, the building's brain |
 
 `body.py`, `first_ifc.py`, `files/make_room.py` and `bim/trade_colors.py` need `pip install ifcopenshell`. Run `files/make_room.py` before `files/read_step.py` and `files/report_issue.py`. They use the model it writes. `pay_app.py` needs `pip install openpyxl`. `punch/web.py` needs `pip install flask`. `tower.html` opens in a browser and needs an internet connection. The rest need nothing extra.
 Example numbers only. Not for construction, and not investment advice.

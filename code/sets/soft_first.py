@@ -1,4 +1,4 @@
-# soft_first.py - what have we spent by each gate, and how well do we know the big number? Chapter 14's tower, in millions
+# soft_first.py - what have we spent by each gate, and how well do we know the big number? One tower, in millions
 HARD = 62.0
 soft = {                       # total, then the share gone by the end of SD, DD, CDs and the first shovel. Made up
     "Architect and engineers":   (5.0, .10, .35, .75, .80),
