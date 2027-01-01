@@ -14,9 +14,11 @@ Every program in the book, ready to run. Python 3.11 or newer.
 | `shake/` | 5.3. Wind and earthquakes |
 | `water.py`, `one_day.py`, `restrooms.py` | 6. How a building works |
 | `systems/` | 6.1. The organs one at a time |
-| `room/` | 6.2. Take a room apart: exits, sprinklers, smoke detectors |
-| `heat/` | 6.3. Wells, heat and cogeneration |
+| `plumbing/tank_and_gray.py` | 6.2. Water pressure, and using water twice |
+| `room/` | 6.3. Take a room apart: exits, sprinklers, smoke detectors |
+| `heat/` | 6.4. Wells, heat and cogeneration |
 | `energy/` | 7. Energy and carbon |
+| `green/dumpster.py` | 7.1. Score the dumpsters for LEED |
 | `forever.py` | 8. Life cost |
 | `land.py` | 9. What the land is worth |
 | `warranty.py` | 9. Warranty dates |
