@@ -11,25 +11,25 @@ and closes with review questions and problems. Answers to the odd problems are i
 | --- | --- |
 | 1 | Part I, Where we come from |
 | 2 | Part II, A builder's second language |
-| 3 and 4 | Part III, Building science |
-| 5 | Part IV, Development |
-| 6 | Part V, Acquisition |
+| 3 | Part III, Development |
+| 4 | Part IV, Acquisition |
+| 5 and 6 | Part V, Building science |
 | 7 | Part VI, Design |
 | 8 and 9 | Part VII, Preconstruction |
 | 10 and 11 | Part VIII, Construction |
 | 12 | Part IX, Occupancy, and Part X, Operations |
-| 13 | One case study from Part XII, and one tool from Part XI |
-| 14 | Part XIII, A life in building |
+| 13 | One case study from Part XI, and one tool from Part XIII |
+| 14 | Part XII, A life in building |
 
 **One subject**
 
 | If you teach | Start with |
 | --- | --- |
 | Construction management | Parts VII and VIII |
-| Real estate development and finance | Parts IV and V, then Chapter 37 |
-| Architecture and building systems | Parts III and VI |
+| Real estate development and finance | Parts III and IV, then Chapters 37 and 39 |
+| Architecture and building systems | Parts V and VI |
 | Intro programming, for people who build | Chapters 3 and 4, then any program in `code/` |
-| BIM and construction technology | Chapters 19 to 21, then Part XI |
+| BIM and construction technology | Chapters 19 to 21, then Part XIII |
 | History of building | Chapters 1 and 2, then Chapter 30 on the Empire State Building |
 
 Most programs are short, print their answer, and use made-up numbers. A good assignment is to change one number,

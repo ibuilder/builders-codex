@@ -28,17 +28,17 @@ questions and problems. The odd answers are in the back.
 | --- | --- |
 | I. Where we come from | Go from the pyramids to the browser, and see how steam, rail and electricity built the city |
 | II. A builder's second language | Start at zero: what a variable is, then your first programs |
-| III. Building science | Learn what holds a building up, what runs through it, what it burns and how to make it last |
-| IV. Development | Walk a job from idea to tenant. Pro forma, budget, waterfall, loan |
-| V. Acquisition | Learn what owning land means, read a site, get approval |
+| III. Development | Walk a job from idea to tenant. Pro forma, budget, waterfall, loan |
+| IV. Acquisition | Learn what owning land means, read a site, get approval |
+| V. Building science | Learn what holds a building up, what runs through it, what it burns and how to make it last |
 | VI. Design | Follow the drawings from sketch to construction set, and build one shared model |
 | VII. Preconstruction | Estimate, bid, schedule, staff, sign and insure |
 | VIII. Construction | Lead the crew, lift, pour, watch the weather, get paid. The Empire State Building is the teacher |
 | IX. Occupancy | Work backward from the fire alarm, turn the building on, open the doors |
-| X. Operations | Read the three financial statements, run the building, give it a brain |
-| XI. The builder's software | Put AI to work, run WordPress on a job, build an app |
-| XII. Case studies | A dog sanctuary, a submarine, a recovery farm, a vertical farm, a cathedral and a data center on the seabed |
-| XIII. A life in building | Keep learning, solve hard problems, teach somebody |
+| X. Operations | Read the three financial statements, run the building, then keep it, sell it or give it a second life |
+| XI. Case studies | A dog sanctuary, a submarine, a recovery farm, a vertical farm, a cathedral and a data center on the seabed |
+| XII. A life in building | Keep learning, solve hard problems, teach somebody |
+| XIII. The builder's software | Put AI to work, run WordPress on a job, build an app |
 
 ## The code
 
